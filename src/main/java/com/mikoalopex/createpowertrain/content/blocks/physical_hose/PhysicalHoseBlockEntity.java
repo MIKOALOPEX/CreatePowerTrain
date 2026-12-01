@@ -15,6 +15,15 @@ import net.minecraft.world.phys.Vec3;
 public class PhysicalHoseBlockEntity extends FireHoseBlockEntity {
     public final HoseMaterial bodyMaterial = new HoseMaterial();
     public final HoseMaterial portMaterial = new HoseMaterial();
+    /**
+     * Transient guard used while the wrench re-place mode moves this endpoint.
+     * It suppresses refund/drop hooks because the paid materials were copied to
+     * the destination, not removed from the game.
+     */
+    private boolean relocating;
+
+    public boolean relocating() { return relocating; }
+    public void setRelocating(boolean relocating) { this.relocating = relocating; }
     private PhysicalHoseBlockEntity loadedLightPartner() {
         if (level == null || partnerPos == null || !level.hasChunkAt(partnerPos)) return null;
         return getPairedHose() instanceof PhysicalHoseBlockEntity other && other.isCopycat() ? other : null;
@@ -99,7 +108,10 @@ public class PhysicalHoseBlockEntity extends FireHoseBlockEntity {
     }
     private CompoundTag dormantStrand = new CompoundTag();
 
-    public PhysicalHoseBlockEntity(BlockPos pos, BlockState state) { super(PhysicalHoses.BLOCK_ENTITY.get(), pos, state); }
+    public PhysicalHoseBlockEntity(BlockPos pos, BlockState state) { this(PhysicalHoses.BLOCK_ENTITY.get(), pos, state); }
+    protected PhysicalHoseBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
+    }
     public int width() { return getBlockState().getValue(PhysicalHoseBlock.SIZE).width; }
     /** Cycles 4/6/8 on both connected physical endpoints; returns false if it cannot apply. */
     public boolean cycleSize() {
@@ -140,6 +152,7 @@ public class PhysicalHoseBlockEntity extends FireHoseBlockEntity {
 
     @Override public void remove() {
         // Native holder destruction handles both ends; ordinary hose routing is not involved.
+        removeKineticHose();
     }
 
     @Override protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean packet) {

@@ -31,6 +31,7 @@ public final class SableSchematicCompat {
 			Api api = Api.inspect();
 			Object mapper = FireHoseBlueprintMapper.create(api.mapperApi());
 			api.registerMethod().invoke(null, com.mikoalopex.createpowertrain.content.blocks.physical_hose.PhysicalHoses.BLOCK_ENTITY.get(), mapper);
+			api.registerMethod().invoke(null, com.mikoalopex.createpowertrain.content.blocks.hose_winch.HoseWinches.BLOCK_ENTITY.get(), mapper);
 			api.registerMethod().invoke(null,
 				com.mikoalopex.createpowertrain.content.kinetics.coupling.BallCouplings.BLOCK_ENTITY.get(),
 				BallCouplingBlueprintMapper.create(api.mapperApi()));

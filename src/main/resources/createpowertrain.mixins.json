@@ -11,6 +11,7 @@
     "PhysicalHoseBreakParticlesMixin",
     "SmartRopeTrackingMixin",
     "RopeLatchPhysicsAccess",
+    "RopeStrandHolderAccess",
     "RopeLatchBoundsMixin",
     "RopeLatchWinchMixin",
     "RopeLatchSlideMixin",

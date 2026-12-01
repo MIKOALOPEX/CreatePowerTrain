@@ -10,6 +10,10 @@ group = mod_group_id
 
 repositories {
     mavenLocal()
+    exclusiveContent {
+        forRepository { maven { url = "https://maven.squiddev.cc" } }
+        filter { includeGroup("cc.tweaked") }
+    }
     maven { url = "https://maven.createmod.net" } // Create, Ponder, Flywheel
     maven { url = "https://maven.ithundxr.dev/snapshots" } // Registrate
 
@@ -127,13 +131,21 @@ sourceSets.test {
 }
 
 def regressionChecks = [
+    checkBellowsHose: 'com.mikoalopex.createpowertrain.content.blocks.fire_hose.BellowsHoseTest',
     checkLegacyNotice: 'com.mikoalopex.createpowertrain.client.notice.LegacyNoticeTest',
     checkCopycatHoseTexture: 'com.mikoalopex.createpowertrain.content.blocks.physical_hose.CopycatHoseTextureTest',
     checkHoseMaterials: 'com.mikoalopex.createpowertrain.content.blocks.physical_hose.HoseMaterialTest',
     checkLegacyCoexistence: 'com.mikoalopex.createpowertrain.compatibility.LegacyCoexistenceTest',
     checkHoseRelayCompatibility: 'com.mikoalopex.createpowertrain.compatibility.HoseRelayCompatibilityTest',
     checkPhysicalHoseAnchors: 'com.mikoalopex.createpowertrain.content.blocks.physical_hose.PhysicalHoseAnchorsTest',
+    checkStarter: 'com.mikoalopex.createpowertrain.content.kinetics.starter.StarterTest',
+    checkHoseWinchIntegration: 'com.mikoalopex.createpowertrain.content.blocks.hose_winch.HoseWinchIntegrationTest',
+    checkHoseWinchMotion: 'com.mikoalopex.createpowertrain.content.blocks.hose_winch.HoseWinchMotionTest',
     checkHoseTexture: 'com.mikoalopex.createpowertrain.content.blocks.fire_hose.HoseTextureTest',
+    checkHoseRelocationState: 'com.mikoalopex.createpowertrain.content.items.hose_wrench.HoseRelocationStateTest',
+    checkHoseRelocationData: 'com.mikoalopex.createpowertrain.content.items.hose_wrench.HoseRelocationDataTest',
+    checkHoseRelocationOwnership: 'com.mikoalopex.createpowertrain.content.items.hose_wrench.HoseRelocationOwnershipTest',
+    checkHoseRelocationPlacement: 'com.mikoalopex.createpowertrain.content.items.hose_wrench.HoseRelocationPlacementTest',
     checkRockerMotion: 'com.mikoalopex.createpowertrain.content.kinetics.rocker.RockerMotionTest',
     checkRopeSliding: 'com.mikoalopex.createpowertrain.content.blocks.rope_latch.RopeSlideStateTest',
     checkCouplingSavedData: 'com.mikoalopex.createpowertrain.content.kinetics.coupling.CouplingSavedDataTest',
@@ -141,6 +153,14 @@ def regressionChecks = [
     checkCopycatDoors: 'com.mikoalopex.createpowertrain.content.blocks.copycat_door.DoorGeometryTest',
     checkFluidCouplingGeometry: 'com.mikoalopex.createpowertrain.content.fluids.coupling.FluidCouplingGeometryTest',
     checkCouplingHingeFrame: 'com.mikoalopex.createpowertrain.integration.synaxis.CouplingHingeFrameTest',
+    checkControllerSettings: 'com.mikoalopex.createpowertrain.content.kinetics.contraption_controller.ControllerSettingsTest',
+    checkControllerMotion: 'com.mikoalopex.createpowertrain.content.kinetics.contraption_controller.ControllerMotionTest',
+    checkControllerOrientation: 'com.mikoalopex.createpowertrain.content.kinetics.contraption_controller.ControllerOrientationTest',
+    checkControllerUiRegistration: 'com.mikoalopex.createpowertrain.content.kinetics.contraption_controller.ControllerUiRegistrationTest',
+    checkControllerVisualRegistration: 'com.mikoalopex.createpowertrain.content.kinetics.contraption_controller.ControllerVisualRegistrationTest',
+    checkControllerBellows: 'com.mikoalopex.createpowertrain.content.kinetics.contraption_controller.ControllerBellowsTest',
+    checkControllerAutoAssembly: 'com.mikoalopex.createpowertrain.content.kinetics.contraption_controller.ControllerAutoAssemblyTest',
+    checkControllerEntityRotation: 'com.mikoalopex.createpowertrain.content.kinetics.contraption_controller.ControllerEntityRotationTest',
     checkCreativeSectionLayout: 'com.mikoalopex.createpowertrain.client.CreativeSectionLayoutTest'
 ]
 regressionChecks.each { taskName, entryPoint ->
@@ -153,7 +173,20 @@ regressionChecks.each { taskName, entryPoint ->
         javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
     }
 }
+tasks.named('checkHoseWinchIntegration') {
+    classpath = sourceSets.test.runtimeClasspath + sourceSets.main.compileClasspath
+}
 tasks.named('check') { dependsOn regressionChecks.keySet() }
+
+tasks.register('checkControllerIntegrations', JavaExec) {
+    group = 'verification'
+    description = 'Checks the controller CC and Synaxis integration contracts without launching Minecraft.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath + sourceSets.main.compileClasspath
+    mainClass = 'com.mikoalopex.createpowertrain.content.kinetics.contraption_controller.ControllerIntegrationTest'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+}
+tasks.named('check') { dependsOn tasks.named('checkControllerIntegrations') }
 
 // Supply a real Synaxis jar to check reflective API linkage without launching the game.
 if (project.hasProperty('synaxisApiJar')) {
@@ -180,6 +213,17 @@ dependencies {
     compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
     runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
     compileOnly files("libs/jade-15.10.5.jar")
+
+    compileOnly("cc.tweaked:cc-tweaked-${minecraft_version}-forge-api:1.118.0") { transitive = false }
+    compileOnly("cc.tweaked:cc-tweaked-${minecraft_version}-core-api:1.118.0") { transitive = false }
+    compileOnly("maven.modrinth:synaxis:RFBeUM47") { transitive = false } // Synaxis 1.5.0
+    compileOnly files("libs/ldlib2-neoforge-1.21.1-2.2.24-all.jar") // LdLib2 API only, required by Synaxis
+    compileOnly files("libs/taffy-1.1.4.jar") // LdLib2 nested layout API referenced by UIElement
+    compileOnly files("libs/yoga-1.0.0.jar")
+    testImplementation("maven.modrinth:synaxis:RFBeUM47") { transitive = false }
+    testImplementation files("libs/ldlib2-neoforge-1.21.1-2.2.24-all.jar")
+    testImplementation files("libs/taffy-1.1.4.jar")
+    testImplementation files("libs/yoga-1.0.0.jar")
 
     compileOnly("dev.ryanhcode.sable:sable-neoforge-${project.minecraft_version}:${project.sable_version}")
     if (project.hasProperty('localSimulatedJar')) {

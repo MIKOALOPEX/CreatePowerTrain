@@ -18,7 +18,7 @@ import net.minecraft.world.level.ItemLike;
 /**
  * Registry for mutually-exclusive Fire Hose appearances.
  *
- * <p>Each appearance owns one dye item, one endpoint texture, and optionally one
+ * <p>Each appearance owns one application item, one endpoint texture, and optionally one
  * hose texture. A missing hose texture means the hose tube itself is invisible,
  * as used by the built-in transparent appearance.</p>
  */
@@ -26,6 +26,8 @@ public final class FireHoseAppearances {
 	public static final ResourceLocation DEFAULT = CreatePowertrain.path("default");
 	public static final ResourceLocation BLACK = CreatePowertrain.path("black");
 	public static final ResourceLocation TRANSPARENT = CreatePowertrain.path("transparent");
+
+	public static final ResourceLocation BELLOWS = CreatePowertrain.path("bellows");
 
 	private static final Map<ResourceLocation, Entry> ENTRIES = new LinkedHashMap<>();
 	private static final Map<Item, ResourceLocation> DYE_ITEMS = new LinkedHashMap<>();
@@ -35,6 +37,9 @@ public final class FireHoseAppearances {
 			CreatePowertrain.path("textures/block/phys_hose_end_black.png"),
 			CreatePowertrain.path("textures/block/phys_hose_black.png"));
 		register(BLACK, Items.BLACK_DYE,
+			CreatePowertrain.path("textures/block/phys_hose_end_black.png"),
+			CreatePowertrain.path("textures/block/phys_hose_black.png"));
+		register(BELLOWS, Items.DRIED_KELP,
 			CreatePowertrain.path("textures/block/phys_hose_end_black.png"),
 			CreatePowertrain.path("textures/block/phys_hose_black.png"));
 		register(TRANSPARENT, Items.PHANTOM_MEMBRANE,
@@ -99,7 +104,7 @@ public final class FireHoseAppearances {
 
 	public static FireHoseEndpointModel endpointModel(@Nullable ResourceLocation id) {
 		ResourceLocation normalized = normalize(id);
-		if (BLACK.equals(normalized))
+		if (BLACK.equals(normalized) || BELLOWS.equals(normalized))
 			return FireHoseEndpointModel.BLACK;
 		if (TRANSPARENT.equals(normalized))
 			return FireHoseEndpointModel.TRANSPARENT;

@@ -20,17 +20,18 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * Client detection, ALT + wheel switching, and prediction suppression for the
- * thickness action.
+ * Client detection, ALT + wheel switching, and prediction suppression.
  *
  * <p>The client cancels only the prediction of
  * {@link PlayerInteractEvent.RightClickBlock}. NeoForge still sends the native
  * {@code ServerboundUseItemOnPacket} after a canceled prediction, so the server
- * handler receives the real hit vector and performs the single
- * {@code cycleSize}. Rotation is never canceled here: it keeps the ordinary
- * Create wrench path.</p>
+ * handler receives the real hit vector and performs the single action. Rotation
+ * is never canceled here: it keeps the ordinary Create wrench path. Re-place
+ * uses the same prediction boundary, but a pending source additionally owns
+ * ordinary block clicks and the sneak-use cancel gesture.</p>
  */
 @EventBusSubscriber(modid = CreatePowertrain.MODID, value = Dist.CLIENT)
 public final class HoseWrenchClient {
@@ -42,8 +43,21 @@ public final class HoseWrenchClient {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
 
-        if (player == null || minecraft.level == null || minecraft.screen != null
-            || player.isSpectator() || player.isShiftKeyDown()
+        if (player == null || minecraft.level == null) {
+            HoseWrenchClientState.hide();
+            HoseWrenchClientState.tickVisual();
+            return;
+        }
+
+        // A pending re-place owns the HUD and suppresses the mode toolbar. The
+        // dedicated relocation client keeps the preview and cancellation rules.
+        if (HoseWrenchRelocationClientState.active()) {
+            HoseWrenchClientState.hide();
+            HoseWrenchClientState.tickVisual();
+            return;
+        }
+
+        if (minecraft.screen != null || player.isSpectator() || player.isShiftKeyDown()
             || wrenchHand(player) == null) {
             HoseWrenchClientState.hide();
             HoseWrenchClientState.tickVisual();
@@ -72,7 +86,8 @@ public final class HoseWrenchClient {
         if (delta == 0.0d) {
             return;
         }
-        HoseWrenchClientState.cycle(delta > 0.0d ? 1 : -1);
+        // Create ToolSelectionScreen cycles backward for positive wheel input.
+        HoseWrenchClientState.cycle(delta > 0.0d ? -1 : 1);
         event.setCanceled(true);
     }
 
@@ -88,13 +103,26 @@ public final class HoseWrenchClient {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
         if (player == null || minecraft.level == null || minecraft.screen != null
-            || player.isSpectator() || player.isShiftKeyDown() || !player.mayBuild()) {
+            || player.isSpectator() || !player.mayBuild()) {
             return;
         }
+
+        if (HoseWrenchRelocationClientState.active()) {
+            // A pending move intercepts ordinary use and shift-use. A plain wrench
+            // use is still sent so the server receives the authentic target hit.
+            boolean wrench = player.getItemInHand(event.getHand()).getItem() instanceof WrenchItem;
+            if (!wrench || player.isShiftKeyDown()) {
+                cancelRelocation();
+                event.setCanceled(true);
+                event.setSwingHand(false);
+            }
+            return;
+        }
+
         if (!(player.getItemInHand(event.getHand()).getItem() instanceof WrenchItem)) {
             return;
         }
-        if (validHit(minecraft) == null) {
+        if (player.isShiftKeyDown() || validHit(minecraft) == null) {
             return;
         }
         HoseWrenchClientState.refreshMode(player);
@@ -102,22 +130,41 @@ public final class HoseWrenchClient {
     }
 
     /**
-     * Cancel only the client prediction for SIZE. The vanilla use packet is
-     * still sent by {@code MultiPlayerGameMode#startPrediction}, which is what
-     * gives the server the authentic hit vector.
+     * Cancel only the client prediction for SIZE and RELOCATE. The vanilla use
+     * packet is still sent by {@code MultiPlayerGameMode#startPrediction}, which
+     * is what gives the server the authentic hit vector for the single action.
      */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getEntity() instanceof LocalPlayer player)) {
             return;
         }
-        if (player.isSpectator() || player.isShiftKeyDown() || !player.mayBuild()) {
+        if (player.isSpectator() || !player.mayBuild()) {
             return;
         }
+
+        if (HoseWrenchRelocationClientState.active()) {
+            // The pending re-place uses every block click as a confirmation or a
+            // failed confirmation. Never let it reach the native wrench.
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            return;
+        }
+
         if (!(event.getItemStack().getItem() instanceof WrenchItem)) {
             return;
         }
         BlockState state = event.getLevel().getBlockState(event.getPos());
+        if (player.isShiftKeyDown()) {
+            // Re-place uses sneak-use as its cancel gesture; never rotate the port.
+            HoseWrenchClientState.refreshMode(player);
+            if (HoseWrenchClientState.mode() == HoseWrenchMode.RELOCATE
+                    && HoseWrenchTargets.isHosePort(state)) {
+                event.setCanceled(true);
+                event.setCancellationResult(InteractionResult.SUCCESS);
+            }
+            return;
+        }
         BlockHitResult trackedHit = HoseWrenchClientState.hit();
         boolean trackedTarget = HoseWrenchClientState.visible() && trackedHit != null
             && trackedHit.getBlockPos().equals(event.getPos());
@@ -130,6 +177,13 @@ public final class HoseWrenchClient {
         HoseWrenchClientState.refreshMode(player);
         HoseWrenchClientState.ensureSynced();
 
+        if (HoseWrenchClientState.mode() == HoseWrenchMode.RELOCATE) {
+            if (HoseWrenchTargets.isHosePort(state)) {
+                event.setCanceled(true);
+                event.setCancellationResult(InteractionResult.SUCCESS);
+            }
+            return;
+        }
         if (HoseWrenchClientState.mode() != HoseWrenchMode.SIZE) {
             return;
         }
@@ -140,14 +194,27 @@ public final class HoseWrenchClient {
     @SubscribeEvent
     public static void onLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
         HoseWrenchClientState.reset();
+        HoseWrenchRelocationClientState.clear();
     }
 
     @SubscribeEvent
     public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         HoseWrenchClientState.reset();
+        HoseWrenchRelocationClientState.clear();
     }
 
-    private static InteractionHand wrenchHand(Player player) {
+    static void cancelRelocation() {
+        if (!HoseWrenchRelocationClientState.active()) {
+            return;
+        }
+        HoseWrenchRelocationClientState.clear();
+        if (Minecraft.getInstance().getConnection() == null) {
+            return;
+        }
+        PacketDistributor.sendToServer(new HoseWrenchRelocationCancelC2SPacket());
+    }
+
+    static InteractionHand wrenchHand(Player player) {
         if (player.getMainHandItem().getItem() instanceof WrenchItem) {
             return InteractionHand.MAIN_HAND;
         }

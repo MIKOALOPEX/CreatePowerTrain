@@ -67,7 +67,7 @@ import org.joml.Vector3d;
  * identities and moving-endpoint leases preserve links across supported
  * structure mappings.</p>
  */
-public class FireHoseBlockEntity extends SmartBlockEntity implements FireHoseConnectionAccess {
+public class FireHoseBlockEntity extends HoseKineticBlockEntity implements FireHoseConnectionAccess {
 
     private static final double TIME_TO_SNAP = 3.0;
     private static final String TAG_CONTROLLER = "Controller";

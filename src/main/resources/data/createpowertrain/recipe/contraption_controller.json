@@ -1,0 +1,24 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"ingredients": [
+		{
+			"item": "create:mechanical_bearing"
+		},
+		{
+			"item": "create:precision_mechanism"
+		},
+		{
+			"item": "create:brass_casing"
+		},
+		{
+			"item": "create:electron_tube"
+		},
+		{
+			"item": "create:shaft"
+		}
+	],
+	"result": {
+		"id": "createpowertrain:contraption_controller",
+		"count": 1
+	}
+}

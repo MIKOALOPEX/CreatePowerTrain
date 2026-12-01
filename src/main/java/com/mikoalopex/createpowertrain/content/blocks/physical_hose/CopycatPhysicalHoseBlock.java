@@ -87,7 +87,8 @@ public final class CopycatPhysicalHoseBlock extends SimulatedPhysicalHoseBlock {
     }
 
     @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
-        if (!state.is(next.getBlock()) && !level.isClientSide && !moving && level.getBlockEntity(pos) instanceof PhysicalHoseBlockEntity hose) {
+        if (!state.is(next.getBlock()) && !level.isClientSide && !moving
+                && level.getBlockEntity(pos) instanceof PhysicalHoseBlockEntity hose && !hose.relocating()) {
             hose.releaseCopycatConnection(pos, true);
             popResource(level, pos, hose.portMaterial.clear());
         }

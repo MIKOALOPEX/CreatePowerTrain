@@ -22,7 +22,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * copycat-removal ordering. The thickness action is taken from the native
  * {@link PlayerInteractEvent.RightClickBlock}: the event's own hit vector is
  * passed to {@code cycleSize}, which preserves Sable sub-level coordinates and
- * avoids a second, custom raycast.</p>
+ * avoids a second, custom raycast. Re-place mode is delegated to
+ * {@link HoseWrenchRelocation}, including its pending-click interception.</p>
  */
 @EventBusSubscriber(modid = CreatePowertrain.MODID)
 public final class HoseWrenchServer {
@@ -34,7 +35,12 @@ public final class HoseWrenchServer {
             sync(player);
             return;
         }
-        HoseWrenchState.set(player, HoseWrenchMode.byId(modeId));
+        HoseWrenchMode mode = HoseWrenchMode.byId(modeId);
+        if (mode != HoseWrenchMode.RELOCATE) {
+            // Leaving re-place mode must not leave a pending source behind.
+            HoseWrenchRelocation.cancel(player, false);
+        }
+        HoseWrenchState.set(player, mode);
         sync(player);
     }
 
@@ -43,13 +49,22 @@ public final class HoseWrenchServer {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
-        if (event.isCanceled() || player.isSpectator() || player.isShiftKeyDown() || !player.mayBuild()) {
+        if (event.isCanceled() || player.isSpectator() || !player.mayBuild()) {
+            return;
+        }
+        if (HoseWrenchRelocation.hasPending(player)) {
+            // Waiting for a target owns every wrench/ordinary block click.
+            HoseWrenchRelocation.handle(player, event);
             return;
         }
         if (!(event.getItemStack().getItem() instanceof WrenchItem)) {
             return;
         }
-        if (HoseWrenchState.get(player) != HoseWrenchMode.SIZE) {
+        if (HoseWrenchState.get(player) == HoseWrenchMode.RELOCATE) {
+            HoseWrenchRelocation.handle(player, event);
+            return;
+        }
+        if (player.isShiftKeyDown() || HoseWrenchState.get(player) != HoseWrenchMode.SIZE) {
             return;
         }
 
@@ -75,6 +90,7 @@ public final class HoseWrenchServer {
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
+            HoseWrenchRelocation.forget(player);
             sync(player);
         }
     }
@@ -82,6 +98,7 @@ public final class HoseWrenchServer {
     @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
+            HoseWrenchRelocation.cancel(player, false);
             sync(player);
         }
     }
@@ -89,6 +106,8 @@ public final class HoseWrenchServer {
     @SubscribeEvent
     public static void onClone(PlayerEvent.Clone event) {
         if (event.getEntity() instanceof ServerPlayer player) {
+            HoseWrenchRelocation.forget(event.getOriginal());
+            HoseWrenchRelocation.forget(player);
             HoseWrenchState.set(player, HoseWrenchState.get(event.getOriginal()));
         }
     }
@@ -96,5 +115,6 @@ public final class HoseWrenchServer {
     private static void sync(ServerPlayer player) {
         PacketDistributor.sendToPlayer(player,
             new HoseWrenchModeS2CPacket(HoseWrenchState.get(player).ordinal()));
+        HoseWrenchRelocation.sync(player);
     }
 }

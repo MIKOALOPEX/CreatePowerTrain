@@ -26,11 +26,14 @@ import org.joml.Vector3d;
  * Adapts physical hose endpoints to native strand ownership, collision and persistence.
  * Bracket bindings replace the solver handle while retaining strand identity.
  */
-public final class SimulatedPhysicalHoseBlockEntity extends PhysicalHoseBlockEntity implements RopeStrandHolderBlockEntity {
+public class SimulatedPhysicalHoseBlockEntity extends PhysicalHoseBlockEntity implements RopeStrandHolderBlockEntity {
     private Holder holder;
     private boolean anchorFailureReported;
 
     public SimulatedPhysicalHoseBlockEntity(BlockPos pos, BlockState state) { super(pos, state); }
+    protected SimulatedPhysicalHoseBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
+    }
     public static void probe() throws ReflectiveOperationException { Holder.probe(); }
 
     @Override public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
@@ -89,6 +92,9 @@ public final class SimulatedPhysicalHoseBlockEntity extends PhysicalHoseBlockEnt
     }
 
     @Override public boolean connectPhysical(PhysicalHoseBlockEntity target) {
+        if (target instanceof com.mikoalopex.createpowertrain.content.blocks.hose_winch.HoseWinchBlockEntity
+                && !(this instanceof com.mikoalopex.createpowertrain.content.blocks.hose_winch.HoseWinchBlockEntity))
+            return target.connectPhysical(this);
         if (!(target instanceof SimulatedPhysicalHoseBlockEntity other)
                 || other == this || level == null || level.isClientSide || level != other.level
                 || width() != other.width() || isCopycat() != other.isCopycat() || attached() || other.attached()) return false;
@@ -165,7 +171,10 @@ public final class SimulatedPhysicalHoseBlockEntity extends PhysicalHoseBlockEnt
         var rope = holder.getAttachedStrand();
         if (rope == null) return;
         if (!rope.getUUID().equals(bracketStrand) || bracketFirstLength != rope.getExtension()) {
-            bracketStrand = rope.getUUID(); bracketFirstLength = rope.getExtension(); notifyUpdate();
+            boolean newStrand = !rope.getUUID().equals(bracketStrand);
+            bracketStrand = rope.getUUID(); bracketFirstLength = rope.getExtension();
+            if (newStrand || !kineticHose()) notifyUpdate();
+            else setChanged();
         }
         if ((!anchors.isEmpty() || anchorsDirty) && rope.isActive() && Math.floorMod(level.getGameTime() + worldPosition.asLong(), 10) == 0) {
             boolean changed = anchors.removeIf(binding -> level.isLoaded(binding.pos()) && binding.resolve(level) == null);
@@ -204,6 +213,11 @@ public final class SimulatedPhysicalHoseBlockEntity extends PhysicalHoseBlockEnt
         Vec3 up = facing == net.minecraft.core.Direction.UP ? new Vec3(0, 0, -1)
             : facing == net.minecraft.core.Direction.DOWN ? new Vec3(0, 0, 1) : new Vec3(0, 1, 0);
         Vec3 point = endpoint.getBlockPos().getCenter().add(normal.scale(-0.25));
+        if (endpoint instanceof com.mikoalopex.createpowertrain.content.blocks.hose_winch.HoseWinchBlockEntity winch) {
+            point = winch.getAttachmentPoint(winch.getBlockPos(), winch.getBlockState());
+            normal = winch.hoseNormal();
+            up = Vec3.atLowerCornerOf(winch.getBlockState().getValue(FireHoseBlock.FACING).getNormal());
+        }
         if (!start) {
             var transform = com.mikoalopex.createpowertrain.integration.sable.SableStructureClientCompat.transformFireHoseTarget(
                 this, getPartnerSubLevelID(), new Vector3d(point.x, point.y, point.z), new Vector3d(normal.x, normal.y, normal.z));

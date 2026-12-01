@@ -1,0 +1,56 @@
+{
+	"variants": {
+		"facing=up,creative=false": {
+			"model": "createpowertrain:block/contraption_controller_bottom"
+		},
+		"facing=up,creative=true": {
+			"model": "createpowertrain:block/contraption_controller_bottom"
+		},
+		"facing=down,creative=false": {
+			"model": "createpowertrain:block/contraption_controller_bottom",
+			"x": 180
+		},
+		"facing=down,creative=true": {
+			"model": "createpowertrain:block/contraption_controller_bottom",
+			"x": 180
+		},
+		"facing=north,creative=false": {
+			"model": "createpowertrain:block/contraption_controller_bottom",
+			"x": 90
+		},
+		"facing=north,creative=true": {
+			"model": "createpowertrain:block/contraption_controller_bottom",
+			"x": 90
+		},
+		"facing=south,creative=false": {
+			"model": "createpowertrain:block/contraption_controller_bottom",
+			"x": 90,
+			"y": 180
+		},
+		"facing=south,creative=true": {
+			"model": "createpowertrain:block/contraption_controller_bottom",
+			"x": 90,
+			"y": 180
+		},
+		"facing=east,creative=false": {
+			"model": "createpowertrain:block/contraption_controller_bottom",
+			"x": 90,
+			"y": 90
+		},
+		"facing=east,creative=true": {
+			"model": "createpowertrain:block/contraption_controller_bottom",
+			"x": 90,
+			"y": 90
+		},
+		"facing=west,creative=false": {
+			"model": "createpowertrain:block/contraption_controller_bottom",
+			"x": 90,
+			"y": 270
+		},
+		"facing=west,creative=true": {
+			"model": "createpowertrain:block/contraption_controller_bottom",
+			"x": 90,
+			"y": 270
+		}
+	}
+}

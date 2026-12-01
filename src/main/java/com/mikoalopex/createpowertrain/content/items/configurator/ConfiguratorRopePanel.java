@@ -11,8 +11,14 @@ import net.minecraft.network.chat.Component;
 
 /** Paged global rope settings editor; drafts survive page changes without depending on a block registry ID. */
 final class ConfiguratorRopePanel {
-    static final int FOOTER_Y = 171;
-    private static final int ROWS_PER_PAGE = 7;
+    static final int ROWS_PER_PAGE = 6;
+    static final int ROW_HEIGHT = 15;
+    static final int CONTENT_TOP = 70;
+    static final int LABEL_X = 12;
+    static final int FIELD_X = 166;
+    static final int FIELD_WIDTH = 76;
+    static final int FIELD_HEIGHT = 14;
+    private static final int MAX_LABEL_WIDTH = FIELD_X - LABEL_X - 6;
     private static final String[] KEYS = {"Friction", "GeometricFriction", "ResponseGain", "MaxSpeed",
         "GravityAcceleration", "GravityVelocityRetention", "TautRatio", "ScanIntervalTicks", "SearchDurationSeconds", "SwingDamping", "UpperSwingDamping"};
     private final EditBox[] fields = new EditBox[KEYS.length];
@@ -38,7 +44,8 @@ final class ConfiguratorRopePanel {
         for (int i = 0; i < fields.length; i++) {
             final int index = i;
             String key = "createpowertrain.configuration.RopeLatch." + KEYS[i];
-            fields[i] = new EditBox(font, left + 184, top + 30 + (i % ROWS_PER_PAGE) * 18, 72, 16, Component.translatable(key));
+            fields[i] = new EditBox(font, left + FIELD_X, top + CONTENT_TOP + (i % ROWS_PER_PAGE) * ROW_HEIGHT,
+                FIELD_WIDTH, FIELD_HEIGHT, Component.translatable(key));
             fields[i].setMaxLength(16);
             fields[i].setValue(draft[i]);
             fields[i].setTooltip(Tooltip.create(Component.translatable(key + ".tooltip")));
@@ -86,9 +93,8 @@ final class ConfiguratorRopePanel {
         for (int i = 0; i < fields.length; i++) {
             if (i / ROWS_PER_PAGE != page) continue;
             String text = Component.translatable("createpowertrain.configuration.RopeLatch." + KEYS[i]).getString();
-            graphics.drawString(font, font.plainSubstrByWidth(text, 148), 28, 34 + (i % ROWS_PER_PAGE) * 18, 0xFF404040, false);
+            graphics.drawString(font, font.plainSubstrByWidth(text, MAX_LABEL_WIDTH), LABEL_X,
+                CONTENT_TOP + (i % ROWS_PER_PAGE) * ROW_HEIGHT + 3, 0xFF404040, false);
         }
-        String counter = (page + 1) + "/" + pageCount();
-        graphics.drawString(font, counter, 222 - font.width(counter) / 2, FOOTER_Y + 3, 0xFF404040, false);
     }
 }

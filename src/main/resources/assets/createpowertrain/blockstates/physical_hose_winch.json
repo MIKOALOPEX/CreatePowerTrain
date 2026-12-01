@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createpowertrain:block/physical_hose_winch/base",
+      "x": 0,
+      "y": 0
+    },
+    "facing=south": {
+      "model": "createpowertrain:block/physical_hose_winch/base",
+      "x": 0,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "createpowertrain:block/physical_hose_winch/base",
+      "x": 0,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createpowertrain:block/physical_hose_winch/base",
+      "x": 0,
+      "y": 270
+    },
+    "facing=up": {
+      "model": "createpowertrain:block/physical_hose_winch/base",
+      "x": 90,
+      "y": 0
+    },
+    "facing=down": {
+      "model": "createpowertrain:block/physical_hose_winch/base",
+      "x": 270,
+      "y": 0
+    }
+  }
+}

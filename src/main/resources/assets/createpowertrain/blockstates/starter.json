@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "createpowertrain:block/starter/block"
+    },
+    "facing=north": {
+      "model": "createpowertrain:block/starter/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createpowertrain:block/starter/block",
+      "y": 90
+    },
+    "facing=east": {
+      "model": "createpowertrain:block/starter/block",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "createpowertrain:block/starter/block",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "createpowertrain:block/starter/block",
+      "x": 90
+    }
+  }
+}

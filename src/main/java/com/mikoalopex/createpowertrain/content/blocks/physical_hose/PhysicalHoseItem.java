@@ -55,6 +55,10 @@ public final class PhysicalHoseItem extends BlockItem {
         if (!(level.getBlockEntity(context.getClickedPos()) instanceof PhysicalHoseBlockEntity target))
             return super.useOn(context);
         if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (target instanceof com.mikoalopex.createpowertrain.content.blocks.hose_winch.HoseWinchBlockEntity && !target.attached()) {
+            if (getBlock() instanceof CopycatPhysicalHoseBlock) return InteractionResult.FAIL;
+            target.setSize(getBlock().defaultBlockState().getValue(PhysicalHoseBlock.SIZE));
+        }
         select(context, target, context.getItemInHand().getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag());
         return InteractionResult.SUCCESS;
     }

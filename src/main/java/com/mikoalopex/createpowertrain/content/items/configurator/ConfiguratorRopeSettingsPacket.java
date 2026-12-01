@@ -47,7 +47,7 @@ public record ConfiguratorRopeSettingsPacket(int containerId, RopeSlideSettings 
                 return;
             }
             boolean saved = Config.saveRopeSlideSettings(packet.settings);
-            player.displayClientMessage(Component.translatable(saved ? "rope_latch.settings.saved" : "rope_latch.settings.invalid"), true);
+            if (!saved) player.displayClientMessage(Component.translatable("rope_latch.settings.invalid"), true);
         });
     }
 

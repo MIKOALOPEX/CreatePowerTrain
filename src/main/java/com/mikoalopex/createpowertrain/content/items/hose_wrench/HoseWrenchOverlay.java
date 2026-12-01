@@ -21,7 +21,7 @@ public final class HoseWrenchOverlay implements LayeredDraw.Layer {
 
     private static final int SLOT = 50;
     private static final int HEIGHT = 30;
-    /** Create's tool menu keeps a minimum length of 220 px; two slots fit in it. */
+    /** Create's tool menu keeps a minimum length of 220 px; three slots fit in it. */
     private static final int WIDTH = Math.max(HoseWrenchMode.values().length * SLOT + 30, 220);
 
     /** Create's own tool-menu text colour, a cool blue-white. */
@@ -53,11 +53,19 @@ public final class HoseWrenchOverlay implements LayeredDraw.Layer {
 
     @Override
     public void render(GuiGraphics graphics, DeltaTracker deltaTracker) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (HoseWrenchRelocationClientState.active()) {
+            focusLift = 0.0f;
+            if (minecraft.player == null || minecraft.screen != null || minecraft.options.hideGui) {
+                return;
+            }
+            drawRelocationCancel(graphics, minecraft);
+            return;
+        }
         if (!HoseWrenchClientState.visible()) {
             focusLift = 0.0f;
             return;
         }
-        Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null || minecraft.screen != null || minecraft.options.hideGui) {
             return;
         }
@@ -123,12 +131,27 @@ public final class HoseWrenchOverlay implements LayeredDraw.Layer {
             withAlpha(TEXT, alpha));
     }
 
+    /**
+     * Re-place mode shows only the cancellation instruction. The use key comes
+     * from the player's real binding, matching Create's own keybind components.
+     */
+    private static void drawRelocationCancel(GuiGraphics graphics, Minecraft minecraft) {
+        Component hint = Component.translatable("createpowertrain.hose_wrench.relocate.cancel",
+            Component.keybind("key.use"));
+        graphics.drawCenteredString(
+            minecraft.font,
+            hint,
+            graphics.guiWidth() / 2,
+            graphics.guiHeight() - 115,
+            0xFFFF5555);
+    }
+
     private static void drawModes(GuiGraphics graphics, Minecraft minecraft, int x, int y, float open,
             boolean focused, int alpha) {
         Font font = minecraft.font;
         int selected = HoseWrenchClientState.mode().ordinal();
         HoseWrenchMode[] modes = HoseWrenchMode.values();
-        // The native panel keeps a 220 px minimum length even with two slots.
+        // The native panel keeps a 220 px minimum length even with three slots.
         // Centre the slot group inside it instead of leaving all the slack on
         // the right edge.
         int contentStart = x + (WIDTH - modes.length * SLOT) / 2;
@@ -157,7 +180,12 @@ public final class HoseWrenchOverlay implements LayeredDraw.Layer {
     }
 
     private static AllIcons icon(int index) {
-        return index == 0 ? AllIcons.I_TOOL_ROTATE : AllIcons.I_TOOL_MIRROR;
+        return switch (index) {
+            case 0 -> AllIcons.I_TOOL_ROTATE;
+            case 1 -> AllIcons.I_TOOL_MIRROR;
+            case 2 -> AllIcons.I_TOOL_DEPLOY;
+            default -> AllIcons.I_NONE;
+        };
     }
 
     private static float hue(int rgb) {

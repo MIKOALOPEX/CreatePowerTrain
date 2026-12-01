@@ -1,0 +1,75 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "0": "createpowertrain:block/contraption_controller/bellows_face",
+    "1": "createpowertrain:block/physical_hose_winch/hose_winch",
+    "2": "create:block/axis",
+    "3": "create:block/axis_top",
+    "4": "createpowertrain:block/physical_hose_winch/hose_winch_fluid",
+    "particle": "createpowertrain:block/physical_hose_winch/hose_winch"
+  },
+  "elements": [
+    {
+      "name": "rod",
+      "from": [
+        4,
+        4,
+        3
+      ],
+      "to": [
+        12,
+        12,
+        13
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          2,
+          2,
+          13
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            9,
+            8,
+            14,
+            12
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            9,
+            8,
+            14,
+            12
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            9,
+            12,
+            14,
+            16
+          ],
+          "rotation": 90,
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            9,
+            8,
+            14,
+            12
+          ],
+          "rotation": 90,
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

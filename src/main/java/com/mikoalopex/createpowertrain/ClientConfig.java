@@ -33,8 +33,14 @@ public class ClientConfig {
 		.translation("createpowertrain.config.renderHandheldHoseThirdPerson")
 		.define("renderHandheldHoseThirdPerson", true);
 
+	private static final ModConfigSpec.IntValue CONTROLLER_BELLOWS_MAX_OFFSET = BUILDER
+		.comment("Maximum absolute offset per axis for rendering controller bellows. Zero disables bellows rendering. Does not limit controller movement.")
+		.translation("createpowertrain.config.controllerBellowsMaxOffset")
+		.defineInRange("controllerBellowsMaxOffset", 16, 0, 256);
+
 	static final ModConfigSpec SPEC = BUILDER.build();
 
+	public static int controllerBellowsMaxOffset = 16;
 	public static double particleDensity;
 	public static int sprayParticleViewDistance = 48;
 	public static int nozzleSprayVolume = 100;
@@ -46,6 +52,7 @@ public class ClientConfig {
 		if (event.getConfig().getSpec() != SPEC)
 			return;
 
+		controllerBellowsMaxOffset = CONTROLLER_BELLOWS_MAX_OFFSET.get();
 		particleDensity = PARTICLE_DENSITY.get();
 		sprayParticleViewDistance = SPRAY_PARTICLE_VIEW_DISTANCE.get();
 		nozzleSprayVolume = NOZZLE_SPRAY_VOLUME.get();

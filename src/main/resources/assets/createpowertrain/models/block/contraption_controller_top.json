@@ -1,0 +1,188 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "create:block/bearing_top",
+		"1": "createpowertrain:block/contraption_controller/table_bering_powered",
+		"2": "createpowertrain:block/contraption_controller/bellows_face",
+		"3": "createpowertrain:block/contraption_controller/bellows_top",
+		"particle": "create:block/bearing_top"
+	},
+	"elements": [
+		{
+			"from": [
+				0,
+				12,
+				0
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#1",
+					"uv": [
+						0,
+						8,
+						8,
+						10
+					]
+				},
+				"east": {
+					"texture": "#1",
+					"uv": [
+						0,
+						8,
+						8,
+						10
+					]
+				},
+				"south": {
+					"texture": "#1",
+					"uv": [
+						0,
+						8,
+						8,
+						10
+					]
+				},
+				"west": {
+					"texture": "#1",
+					"uv": [
+						0,
+						8,
+						8,
+						10
+					]
+				},
+				"up": {
+					"texture": "#0",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"rotation": 270
+				},
+				"down": {
+					"texture": "#0",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"rotation": 90
+				}
+			},
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					16,
+					8
+				]
+			}
+		},
+		{
+			"from": [
+				2,
+				10,
+				2
+			],
+			"to": [
+				14,
+				12,
+				14
+			],
+			"faces": {
+				"north": {
+					"texture": "#2",
+					"uv": [
+						0,
+						0,
+						14,
+						2
+					]
+				},
+				"east": {
+					"texture": "#2",
+					"uv": [
+						0,
+						0,
+						14,
+						2
+					]
+				},
+				"south": {
+					"texture": "#2",
+					"uv": [
+						0,
+						0,
+						14,
+						2
+					]
+				},
+				"west": {
+					"texture": "#2",
+					"uv": [
+						0,
+						0,
+						14,
+						2
+					]
+				},
+				"up": {
+					"texture": "#3",
+					"uv": [
+						0,
+						0,
+						14,
+						14
+					],
+					"rotation": 270
+				},
+				"down": {
+					"texture": "#3",
+					"uv": [
+						0,
+						0,
+						14,
+						14
+					],
+					"rotation": 90
+				}
+			},
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					12,
+					8
+				]
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "top",
+			"origin": [
+				8,
+				16,
+				8
+			],
+			"scope": 0,
+			"color": 0,
+			"children": [
+				0,
+				1
+			]
+		}
+	],
+	"parent": "minecraft:block/block"
+}

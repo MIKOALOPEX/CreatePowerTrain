@@ -3,6 +3,7 @@ package com.mikoalopex.createpowertrain.content.blocks.physical_hose;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import com.mikoalopex.createpowertrain.CreatePowertrain;
+import com.mikoalopex.createpowertrain.content.blocks.fire_hose.BellowsHoseRenderer;
 import com.mikoalopex.createpowertrain.content.blocks.fire_hose.FireHoseDynamicRenderer;
 import com.mikoalopex.createpowertrain.content.blocks.fire_hose.FireHoseBlock;
 import com.mikoalopex.createpowertrain.content.blocks.fire_hose.HoseBracketRenderer;
@@ -26,7 +27,7 @@ import static com.mikoalopex.createpowertrain.content.blocks.physical_hose.Physi
 /**
  * Renders hose segment models and joins their exposed faces with textured strips.
  */
-public final class PhysicalHoseRenderer extends SafeBlockEntityRenderer<PhysicalHoseBlockEntity> {
+public class PhysicalHoseRenderer extends SafeBlockEntityRenderer<PhysicalHoseBlockEntity> {
     private static final Map<String, PartialModel> MODELS = new LinkedHashMap<>();
     static {
         for (int width : new int[] {4, 6, 8})
@@ -55,7 +56,8 @@ public final class PhysicalHoseRenderer extends SafeBlockEntityRenderer<Physical
             MultiBufferSource buffers, int light, int overlay) {
         PhysicalHoseBracketClient.track(be);
         var appearance = be.getHoseAppearance();
-        if (be.isCopycat() || be.getBlockState().getValue(FireHoseBlock.APPEARANCE) == FireHoseEndpointModel.CUSTOM) {
+        if (!(be instanceof com.mikoalopex.createpowertrain.content.blocks.hose_winch.HoseWinchBlockEntity)
+                && (be.isCopycat() || be.getBlockState().getValue(FireHoseBlock.APPEARANCE) == FireHoseEndpointModel.CUSTOM)) {
             var facing = be.getBlockState().getValue(FireHoseBlock.FACING);
             int x = facing == net.minecraft.core.Direction.UP ? 0 : facing == net.minecraft.core.Direction.DOWN ? 180 : 90;
             int y = switch (facing) { case EAST -> 90; case SOUTH -> 180; case WEST -> 270; default -> 0; };
@@ -113,6 +115,52 @@ public final class PhysicalHoseRenderer extends SafeBlockEntityRenderer<Physical
         else line(first.start(), first.midStart(), first.normal(), first.up(), 0, pose, tube, light, width);
         if (end != null) headBridge(end, last.midEnd(), last.normal(), last.up(), pose, tube, light, width);
         else line(last.midEnd(), last.end(), last.normal(), last.up(), 0.875f, pose, tube, light, width);
+        if (!be.isCopycat() && FireHoseAppearances.BELLOWS.equals(appearance.id())) {
+            var ribs = new java.util.ArrayList<BellowsHoseRenderer.Segment>();
+            double distance = 0;
+            Vec3 headPoint = start == null ? first.start() : start.point();
+            Vec3 headNormal = start == null ? first.normal() : start.normal();
+            Vec3 headUp = start == null ? first.up() : start.up();
+            Vec3 aligned = PhysicalHoseGeometry.alignedUp(headNormal, headUp, first.normal(), first.up());
+            distance = rib(ribs, headPoint, first.midStart(), headNormal, first.normal(), headUp, aligned,
+                distance, width, light);
+            for (int i = 0; i < segments.size(); i++) {
+                var segment = segments.get(i);
+                distance = rib(ribs, segment.midStart(), segment.midEnd(), segment.normal(), segment.normal(),
+                    segment.up(), segment.up(), distance, width, light);
+                if (i + 1 < segments.size()) {
+                    var next = segments.get(i + 1);
+                    if (PhysicalHoseGeometry.straight(segment, next)) {
+                        distance = rib(ribs, segment.midEnd(), next.midStart(), segment.normal(), next.normal(),
+                            segment.up(), next.up(), distance, width, light);
+                    } else {
+                        var points = FireHoseDynamicRenderer.attachedSpline(segment.midEnd(), next.midStart(),
+                            segment.normal(), next.normal().scale(-1), segment.up(), next.up(), true);
+                        for (int j = 0; j + 1 < points.size(); j++) {
+                            var from = points.get(j);
+                            var to = points.get(j + 1);
+                            ribs.add(BellowsHoseRenderer.segment(from.point(), to.point(), from.normal(), to.normal(),
+                                from.up(), to.up(), distance, width, light, 0xFFFFFFFF));
+                            distance += from.point().distance(to.point());
+                        }
+                    }
+                }
+            }
+            headPoint = end == null ? last.end() : end.point();
+            headNormal = end == null ? last.normal().scale(-1) : end.normal();
+            headUp = end == null ? last.up() : end.up();
+            aligned = PhysicalHoseGeometry.alignedUp(headNormal, headUp, last.normal().scale(-1), last.up());
+            rib(ribs, last.midEnd(), headPoint, last.normal().scale(-1), headNormal, aligned, headUp,
+                distance, width, light);
+            BellowsHoseRenderer.render(pose, buffers, ribs);
+        }
+    }
+
+    private static double rib(java.util.List<BellowsHoseRenderer.Segment> ribs, Vec3 from, Vec3 to,
+            Vec3 fromNormal, Vec3 toNormal, Vec3 fromUp, Vec3 toUp, double distance, int width, int light) {
+        ribs.add(BellowsHoseRenderer.segment(vector(from), vector(to), vector(fromNormal), vector(toNormal),
+            vector(fromUp), vector(toUp), distance, width, light, 0xFFFFFFFF));
+        return distance + from.distanceTo(to);
     }
 
     private static void alignFixedSegments(PhysicalHoseBlockEntity hose, java.util.List<PhysicalHoseGeometry.Segment> segments, java.util.List<PhysicalHoseGeometry.Segment> indexed) {
@@ -150,7 +198,7 @@ public final class PhysicalHoseRenderer extends SafeBlockEntityRenderer<Physical
             HoseBracketRenderer.renderPipe(MODELS.get(name).get(), pose,
                 buffers.getBuffer(RenderType.entityCutoutNoCull(appearance.hoseTexture())), light);
         else
-            CachedBuffers.partial(MODELS.get(name + (FireHoseAppearances.isBlack(appearance.id()) ? "_black" : "")),
+            CachedBuffers.partial(MODELS.get(name + (FireHoseAppearances.endpointModel(appearance.id()) == FireHoseEndpointModel.BLACK ? "_black" : "")),
                 Blocks.AIR.defaultBlockState()).light(light).overlay(overlay)
                 .renderInto(pose, buffers.getBuffer(RenderType.cutout()));
         pose.popPose();

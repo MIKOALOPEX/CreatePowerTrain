@@ -1,5 +1,6 @@
 package com.mikoalopex.createpowertrain.client;
 
+import com.mikoalopex.createpowertrain.content.items.hose_wrench.HoseWrenchRelocationClientState;
 import com.mikoalopex.createpowertrain.content.items.hose_wrench.HoseWrenchTargets;
 import com.simibubi.create.AllKeys;
 import com.simibubi.create.content.equipment.wrench.WrenchItem;
@@ -41,6 +42,11 @@ public final class HoseWrenchRadialGuard {
         }
         if (minecraft.gameMode == null || minecraft.gameMode.getPlayerMode() == GameType.SPECTATOR) {
             return false;
+        }
+
+        // A pending re-place owns the wrench input until it is confirmed or cancelled.
+        if (HoseWrenchRelocationClientState.active()) {
+            return true;
         }
 
         // RadialWrenchHandler only opens for the Create wrench in the main hand.

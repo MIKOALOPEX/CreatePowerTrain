@@ -6,6 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.ModelEvent;
 
 public class PartialModels {
+ public static final PartialModel STARTER_SHAFT = block("starter/shaft");
 	public static final PartialModel ROPE_HOOK_MOVE = block("rope_latch/move");
 	public static final PartialModel ROPE_HOOK_BODY = block("rope_latch/block");
 	public static final PartialModel TAIL_HOOK_BASE = block("tail_hook/base");
@@ -39,6 +40,7 @@ public class PartialModels {
 	public static final PartialModel HANDHELD_NOZZLE_COG = item("handheld_nozzle_controller/cog");
 	public static final PartialModel HANDHELD_NOZZLE_CONE = item("handheld_nozzle_controller/cone");
 	public static final PartialModel HANDHELD_NOZZLE_FLAT = item("handheld_nozzle_controller/flat");
+	public static final PartialModel CONTROLLER_HEAD = block("contraption_controller_top");
 
 	private static PartialModel block(String path) {
 		return PartialModel.of(ResourceLocation.fromNamespaceAndPath(CreatePowertrain.MODID, "block/" + path));
@@ -49,6 +51,9 @@ public class PartialModels {
 	}
 
 	public static void registerAdditional(ModelEvent.RegisterAdditional event) {
+        event.register(ModelResourceLocation.standalone(com.mikoalopex.createpowertrain.content.blocks.hose_winch.HoseWinchRenderer.SHAFT.modelLocation()));
+        event.register(ModelResourceLocation.standalone(com.mikoalopex.createpowertrain.content.blocks.hose_winch.HoseWinchRenderer.ROD.modelLocation()));
+        event.register(ModelResourceLocation.standalone(com.mikoalopex.createpowertrain.content.blocks.hose_winch.HoseWinchRenderer.HOSE.modelLocation()));
         com.mikoalopex.createpowertrain.content.kinetics.rocker.RockerRenderer.models(event);
         com.mikoalopex.createpowertrain.content.fluids.coupling.FluidCouplingRenderer.models(event);
 		com.mikoalopex.createpowertrain.content.blocks.physical_hose.PhysicalHoseRenderer.models(event);
@@ -82,6 +87,7 @@ public class PartialModels {
 		event.register(ModelResourceLocation.standalone(HANDHELD_NOZZLE_COG.modelLocation()));
 		event.register(ModelResourceLocation.standalone(HANDHELD_NOZZLE_CONE.modelLocation()));
 		event.register(ModelResourceLocation.standalone(HANDHELD_NOZZLE_FLAT.modelLocation()));
+		event.register(ModelResourceLocation.standalone(CONTROLLER_HEAD.modelLocation()));
 	}
 
 	public static void init() {

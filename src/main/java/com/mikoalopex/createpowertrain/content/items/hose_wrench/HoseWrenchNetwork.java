@@ -49,5 +49,20 @@ public final class HoseWrenchNetwork {
             HoseWrenchModeS2CPacket.TYPE,
             HoseWrenchModeS2CPacket.STREAM_CODEC,
             (packet, context) -> context.enqueueWork(() -> clientModeSink.accept(packet.mode())));
+
+        registrar.playToServer(
+            HoseWrenchRelocationCancelC2SPacket.TYPE,
+            HoseWrenchRelocationCancelC2SPacket.STREAM_CODEC,
+            (packet, context) -> context.enqueueWork(() -> {
+                if (context.player() instanceof ServerPlayer player) {
+                    HoseWrenchRelocation.cancel(player);
+                }
+            }));
+
+        registrar.playToClient(
+            HoseWrenchRelocationS2CPacket.TYPE,
+            HoseWrenchRelocationS2CPacket.STREAM_CODEC,
+            (packet, context) -> context.enqueueWork(() -> HoseWrenchRelocationClientState.accept(
+                packet.active(), packet.source(), packet.dimension(), packet.endpointUuid())));
     }
 }

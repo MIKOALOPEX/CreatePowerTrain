@@ -1,4 +1,5 @@
 package com.mikoalopex.createpowertrain;
+import com.mikoalopex.createpowertrain.content.kinetics.starter.*;
 import com.mikoalopex.createpowertrain.content.blocks.rope_connector_master.RopeMasterBlock;
 import com.mikoalopex.createpowertrain.content.blocks.rope_connector_master.RopeMasterCompatibility;
 import com.mikoalopex.createpowertrain.content.blocks.rope_connector_master.RopeMasterBlockEntity;
@@ -11,6 +12,7 @@ import java.util.List;
 import com.mikoalopex.createpowertrain.content.kinetics.coupling.BallCouplings;
 import com.mikoalopex.createpowertrain.content.fluids.coupling.FluidCouplings;
 import com.mikoalopex.createpowertrain.content.blocks.physical_hose.PhysicalHoses;
+import com.mikoalopex.createpowertrain.content.blocks.hose_winch.*;
 import com.mikoalopex.createpowertrain.content.blocks.physical_hose.PhysicalHoseRenderer;
 import com.mikoalopex.createpowertrain.content.fluids.coupling.FluidCouplingRenderer;
 import com.mikoalopex.createpowertrain.content.fluids.coupling.FluidCouplingClient;
@@ -114,6 +116,13 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import com.mikoalopex.createpowertrain.content.kinetics.rocker.Rockers;
+import com.mikoalopex.createpowertrain.content.kinetics.contraption_controller.ContraptionControllerBlock;
+import com.mikoalopex.createpowertrain.content.kinetics.contraption_controller.ContraptionControllerBlockEntity;
+import com.mikoalopex.createpowertrain.content.kinetics.contraption_controller.ContraptionControllerEntity;
+import com.mikoalopex.createpowertrain.content.kinetics.contraption_controller.ContraptionControllerRenderer;
+import com.mikoalopex.createpowertrain.content.kinetics.contraption_controller.ControllerStress;
+import com.mikoalopex.createpowertrain.integration.computercraft.ComputerCraftControllerCompat;
+import com.mikoalopex.createpowertrain.integration.synaxis.ControllerPlantIntegration;
 
 
 @Mod(CreatePowertrain.MODID)
@@ -126,6 +135,7 @@ public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(
 public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
 public static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(Registries.MENU, MODID);
+public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, MODID);
 public static final DeferredRegister.DataComponents DATA_COMPONENTS =
 		DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, MODID);
 public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> SMART_ROPE_SELECTION =
@@ -171,9 +181,23 @@ public static final DeferredItem<MultifunctionConfiguratorItem> MULTIFUNCTION_CO
 public static final DeferredHolder<MenuType<?>, MenuType<MultifunctionConfiguratorMenu>> MULTIFUNCTION_CONFIGURATOR_MENU =
 		MENU_TYPES.register("multifunction_configurator",
 			() -> IMenuTypeExtension.create(MultifunctionConfiguratorMenu::new));
+public static final DeferredBlock<ContraptionControllerBlock> CONTROLLER = BLOCKS.register("contraption_controller",
+		() -> new ContraptionControllerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+			.strength(3.0f).sound(SoundType.METAL).noOcclusion()));
+public static final DeferredItem<BlockItem> CONTROLLER_ITEM = ITEMS.register("contraption_controller",
+		() -> new BlockItem(CONTROLLER.get(), new Item.Properties()));
+public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ContraptionControllerBlockEntity>> CONTROLLER_BE =
+		BLOCK_ENTITY_TYPES.register("contraption_controller",
+			() -> BlockEntityType.Builder.of(ContraptionControllerBlockEntity::new, CONTROLLER.get()).build(null));
+public static final DeferredHolder<EntityType<?>, EntityType<ContraptionControllerEntity>> CONTROLLER_CONTRAPTION =
+		ENTITY_TYPES.register("contraption_controller",
+			() -> EntityType.Builder.of(ContraptionControllerEntity::new, MobCategory.MISC)
+				.sized(1.0f, 1.0f).clientTrackingRange(5).updateInterval(3)
+				.setShouldReceiveVelocityUpdates(true)
+				.build("createpowertrain:contraption_controller"));
  public static final DeferredHolder<CreativeModeTab,CreativeModeTab> CREATIVE_TAB=CREATIVE_MODE_TABS.register("tab",()->CreativeModeTab.builder().title(Component.translatable("itemGroup.createpowertrain")).icon(()->Rockers.ITEM.get().getDefaultInstance()).displayItems((parameters,output)->{
- output.accept(Rockers.ITEM.get()); output.accept(CopycatDoors.TRAPDOOR_ITEM.get()); output.accept(CopycatDoors.SLIDING_ITEM.get()); output.accept(CopycatDoors.FOLDING_ITEM.get());
- output.accept(PhysicalHoses.ITEM.get());
+ output.accept(Rockers.ITEM.get()); output.accept(StarterRegistration.ITEM.get()); output.accept(CopycatDoors.TRAPDOOR_ITEM.get()); output.accept(CopycatDoors.SLIDING_ITEM.get()); output.accept(CopycatDoors.FOLDING_ITEM.get());
+ output.accept(PhysicalHoses.ITEM.get()); output.accept(HoseWinches.ITEM.get());
  output.accept(PhysicalHoses.COPYCAT_ITEM.get());
  output.accept(BallCouplings.ITEM.get());
  output.accept(FluidCouplings.ITEM.get());
@@ -181,22 +205,38 @@ public static final DeferredHolder<MenuType<?>, MenuType<MultifunctionConfigurat
  output.accept(ROPE_HOOK_ITEM.get());
  output.accept(ROPE_MASTER_ITEM.get());
  output.accept(MULTIFUNCTION_CONFIGURATOR_ITEM.get());
+ output.accept(CONTROLLER_ITEM.get());
  }).build());
  public CreatePowertrain(IEventBus bus,ModContainer container){
  com.mikoalopex.createpowertrain.compatibility.RequiredPhysics.initialize();
- BallCouplings.init(); FluidCouplings.init(); PhysicalHoses.init(); Rockers.init(); CopycatDoors.init();
- BLOCKS.register(bus); ITEMS.register(bus); BLOCK_ENTITY_TYPES.register(bus); MENU_TYPES.register(bus); CREATIVE_MODE_TABS.register(bus); DATA_COMPONENTS.register(bus);
+ StarterRegistration.init(); BallCouplings.init(); FluidCouplings.init(); PhysicalHoses.init(); HoseWinches.init(); Rockers.init(); CopycatDoors.init();
+ BLOCKS.register(bus); ITEMS.register(bus); BLOCK_ENTITY_TYPES.register(bus); ENTITY_TYPES.register(bus); MENU_TYPES.register(bus); CREATIVE_MODE_TABS.register(bus); DATA_COMPONENTS.register(bus);
  bus.addListener(this::registerCapabilities);
  bus.addListener(this::commonSetup);
+ bus.addListener(StarterRegistration::registerArm);
  container.registerConfig(ModConfig.Type.SERVER,Config.SPEC); container.registerConfig(ModConfig.Type.CLIENT,ClientConfig.SPEC);
  }
- private void commonSetup(FMLCommonSetupEvent event){event.enqueueWork(()->{
+ private void commonSetup(FMLCommonSetupEvent event){
+ BlockStressValues.IMPACTS.register(CONTROLLER.get(), () -> ControllerStress.CONTROLLER_IMPACT);
+ event.enqueueWork(()->{
  CopycatDoors.registerBehaviours();
  com.mikoalopex.createpowertrain.integration.sableschematic.SableSchematicCompat.register();
+ if (ModList.get().isLoaded("synaxis")) registerControllerPlantPort();
  });}
+ private static void registerControllerPlantPort() {
+  try {
+   ControllerPlantIntegration.register(CONTROLLER_BE.get());
+  } catch (LinkageError error) {
+   LOGGER.warn("Contraption controller Synaxis integration requires a compatible PlantPort API: {}", error.toString());
+  }
+ }
  private void registerCapabilities(RegisterCapabilitiesEvent event){
+ event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,StarterRegistration.BLOCK_ENTITY.get(),(be,side)->be.getItemHandler());
+ if (ModList.get().isLoaded("computercraft"))
+  ComputerCraftControllerCompat.register(event, CONTROLLER_BE.get());
  event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,ROPE_MASTER_BE.get(),(be,side)->be.getItemHandler());
  event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,PhysicalHoses.BLOCK_ENTITY.get(),(be,side)->be.getFluidHandler(side));
+ event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,HoseWinches.BLOCK_ENTITY.get(),(be,side)->be.getFluidHandler(side));
  event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,FluidCouplings.BLOCK_ENTITY.get(),(be,side)->be.getFluidHandler(side));
  }
  @EventBusSubscriber(modid=MODID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
@@ -204,6 +244,7 @@ public static final DeferredHolder<MenuType<?>, MenuType<MultifunctionConfigurat
  @SubscribeEvent public static void setup(FMLClientSetupEvent event){PartialModels.init();event.enqueueWork(() -> {
      for (var entry : ITEMS.getEntries()) TooltipModifier.REGISTRY.register(entry.get(),
          new ItemDescription.Modifier(entry.get(), net.createmod.catnip.lang.FontHelper.Palette.STANDARD_CREATE));
+     com.mikoalopex.createpowertrain.client.ControllerVisualRegistration.register(CONTROLLER_CONTRAPTION.get());
  });}
  @SubscribeEvent public static void models(ModelEvent.RegisterAdditional event){PartialModels.registerAdditional(event);}
  @SubscribeEvent public static void menus(RegisterMenuScreensEvent event){event.register(ROPE_MASTER_MENU.get(),RopeMasterScreen::new);event.register(BallCouplings.MENU.get(),BallCouplingScreen::new);event.register(FluidCouplings.MENU.get(),BallCouplingScreen::new);event.register(MULTIFUNCTION_CONFIGURATOR_MENU.get(),MultifunctionConfiguratorScreen::new);}
@@ -212,8 +253,12 @@ public static final DeferredHolder<MenuType<?>, MenuType<MultifunctionConfigurat
  event.registerBlockEntityRenderer(BallCouplings.BLOCK_ENTITY.get(),BallCouplingRenderer::new);
  event.registerBlockEntityRenderer(FluidCouplings.BLOCK_ENTITY.get(),FluidCouplingRenderer::new);
  event.registerBlockEntityRenderer(PhysicalHoses.BLOCK_ENTITY.get(),PhysicalHoseRenderer::new);
+ event.registerBlockEntityRenderer(HoseWinches.BLOCK_ENTITY.get(),HoseWinchRenderer::new);
  event.registerBlockEntityRenderer(HOSE_BRACKET_BE.get(),HoseBracketRenderer::new);
  event.registerBlockEntityRenderer(Rockers.BLOCK_ENTITY.get(),com.mikoalopex.createpowertrain.content.kinetics.rocker.RockerRenderer::new);
+ event.registerBlockEntityRenderer(StarterRegistration.BLOCK_ENTITY.get(),StarterRenderer::new);
+ event.registerBlockEntityRenderer(CONTROLLER_BE.get(),ContraptionControllerRenderer::new);
+ event.registerEntityRenderer(CONTROLLER_CONTRAPTION.get(),com.mikoalopex.createpowertrain.client.ContraptionControllerEntityRenderer::new);
  }
  }
  @EventBusSubscriber(modid=MODID,value=Dist.CLIENT)

@@ -91,6 +91,7 @@ public class Config {
 	private static final ModConfigSpec.IntValue NOZZLE_IGNITION_CHANCE;
 	private static final ModConfigSpec.BooleanValue CDG_IGNITION_ENABLED;
 	private static final ModConfigSpec.DoubleValue FLAME_PROPAGATION_RADIUS;
+	private static final ModConfigSpec.DoubleValue CONTROLLER_CREATIVE_RPM;
 	private static final ModConfigSpec.BooleanValue FIREFIGHTER_EXTINGUISH_RECORDS_ENABLED;
 
 	static {
@@ -353,6 +354,12 @@ public class Config {
 			.comment("Whether the server keeps authoritative firefighter extinguish records for the Firefighter Handbook.")
 			.define("extinguishRecordsEnabled", true);
 		BUILDER.pop();
+
+		BUILDER.push("ContraptionController");
+		CONTROLLER_CREATIVE_RPM = BUILDER
+			.comment("Target speed in RPM used by a creative-mode contraption controller when no kinetic input is present (0-1024).")
+			.defineInRange("creativeRpm", 32.0, 0.0, 1024.0);
+		BUILDER.pop();
 	}
 
 	static final ModConfigSpec SPEC = BUILDER.build();
@@ -416,6 +423,7 @@ public class Config {
 	public static boolean ropeLatchSlidingEnabled = true;
 	public static boolean ropeLatchDebugSliding;
 	public static volatile RopeSlideSettings ropeLatchSlideSettings = RopeSlideSettings.DEFAULT;
+	public static volatile double controllerCreativeRpm = 32.0;
 
 	public static boolean saveRopeSlideSettings(RopeSlideSettings settings) {
 		if (settings.scanIntervalTicks() < 1 || settings.scanIntervalTicks() > 60
@@ -502,6 +510,7 @@ public class Config {
 		sprayMaxActiveNozzlesBeforeDegrade = SPRAY_MAX_ACTIVE_NOZZLES_BEFORE_DEGRADE.get();
 		nozzleIgnitionChance = NOZZLE_IGNITION_CHANCE.get();
 		nozzleThrustEnabled = NOZZLE_THRUST_ENABLED.get();
+		controllerCreativeRpm = CONTROLLER_CREATIVE_RPM.get();
 		ropeLatchSlidingEnabled = ROPE_LATCH_SLIDING_ENABLED.get();
 		ropeLatchDebugSliding = ROPE_LATCH_DEBUG_SLIDING.get();
 		ropeLatchSlideSettings = new RopeSlideSettings(
