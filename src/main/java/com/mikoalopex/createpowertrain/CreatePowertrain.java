@@ -195,7 +195,7 @@ public static final DeferredHolder<EntityType<?>, EntityType<ContraptionControll
 				.sized(1.0f, 1.0f).clientTrackingRange(5).updateInterval(3)
 				.setShouldReceiveVelocityUpdates(true)
 				.build("createpowertrain:contraption_controller"));
- public static final DeferredHolder<CreativeModeTab,CreativeModeTab> CREATIVE_TAB=CREATIVE_MODE_TABS.register("tab",()->CreativeModeTab.builder().title(Component.translatable("itemGroup.createpowertrain")).icon(()->Rockers.ITEM.get().getDefaultInstance()).displayItems((parameters,output)->{
+ public static final DeferredHolder<CreativeModeTab,CreativeModeTab> CREATIVE_TAB=CREATIVE_MODE_TABS.register("tab",()->CreativeModeTab.builder().title(Component.translatable("itemGroup.createpowertrain")).icon(()->StarterRegistration.ITEM.get().getDefaultInstance()).displayItems((parameters,output)->{
  output.accept(Rockers.ITEM.get()); output.accept(StarterRegistration.ITEM.get()); output.accept(CopycatDoors.TRAPDOOR_ITEM.get()); output.accept(CopycatDoors.SLIDING_ITEM.get()); output.accept(CopycatDoors.FOLDING_ITEM.get());
  output.accept(PhysicalHoses.ITEM.get()); output.accept(HoseWinches.ITEM.get());
  output.accept(PhysicalHoses.COPYCAT_ITEM.get());
