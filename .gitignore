@@ -57,3 +57,9 @@ __pycache__/
 
 /docs/legacy-coexistence.md
 /docs/physical-hose.md
+
+# Developer-specific configuration and local work records
+/local.gradle
+/.agents/
+/.local-archive/
+/AGENTS.md
