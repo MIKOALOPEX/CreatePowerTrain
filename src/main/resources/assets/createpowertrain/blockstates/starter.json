@@ -17,11 +17,11 @@
     },
     "facing=up": {
       "model": "createpowertrain:block/starter/block",
-      "x": 270
+      "x": 90
     },
     "facing=down": {
       "model": "createpowertrain:block/starter/block",
-      "x": 90
+      "x": 270
     }
   }
 }

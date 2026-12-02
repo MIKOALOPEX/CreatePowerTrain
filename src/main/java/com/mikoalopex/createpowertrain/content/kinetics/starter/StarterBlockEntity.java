@@ -253,7 +253,7 @@ public class StarterBlockEntity extends GeneratingKineticBlockEntity {
     static class StarterValueBoxTransform extends ValueBoxTransform.Sided {
         @Override
         protected Vec3 getSouthLocation() {
-            return new Vec3(8.0 / 16, 13.01 / 16, 4.5 / 16);
+            return new Vec3(8.0 / 16, 14.01 / 16, 4.5 / 16);
         }
 
         @Override

@@ -373,5 +373,6 @@
   "item.createpowertrain.starter": "启动器",
   "createpowertrain.starter.rotation_direction": "旋转方向",
   "createpowertrain.starter.cooling_down": "启动器正在冷却！",
-  "block.createpowertrain.physical_hose_winch": "物理软管绞盘"
+  "block.createpowertrain.physical_hose_winch": "物理软管绞盘",
+  "block.createpowertrain.starter.tooltip.summary": "手持_火药_对起动机使用，消耗一份火药启动。运转时提供 _256 RPM_ 转速和 _1600 SU_ 应力容量，持续 _5 秒_，随后冷却 _30 秒_。"
 }

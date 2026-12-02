@@ -373,5 +373,6 @@
   "item.createpowertrain.starter": "Starter",
   "createpowertrain.starter.rotation_direction": "Rotation Direction",
   "createpowertrain.starter.cooling_down": "The Starter is cooling down !",
-  "block.createpowertrain.physical_hose_winch": "Physical Hose Winch"
+  "block.createpowertrain.physical_hose_winch": "Physical Hose Winch",
+  "block.createpowertrain.starter.tooltip.summary": "Use _Gunpowder_ on the starter to consume one item and start a cycle. Supplies _256 RPM_ and _1600 SU_ for _5 seconds_, followed by a _30-second_ cooldown."
 }

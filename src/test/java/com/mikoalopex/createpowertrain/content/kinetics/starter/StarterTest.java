@@ -20,6 +20,20 @@ public final class StarterTest {
   var unsafeField = sun.misc.Unsafe.class.getDeclaredField("theUnsafe");
   unsafeField.setAccessible(true);
   var block = (StarterBlock) ((sun.misc.Unsafe) unsafeField.get(null)).allocateInstance(StarterBlock.class);
+  var models = java.nio.file.Path.of("src/main/resources/assets/createpowertrain/models");
+  var item = com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(models.resolve("item/starter.json"))).getAsJsonObject();
+  var body = com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(models.resolve("block/starter/block.json"))).getAsJsonObject();
+  var bodyElements = body.getAsJsonArray("elements");
+  int bodyIndex = 0;
+  for (var element : item.getAsJsonArray("elements")) {
+   var cube = element.getAsJsonObject();
+   if (cube.has("name") && cube.get("name").getAsString().equals("shaft")) continue;
+   if (!element.equals(bodyElements.get(bodyIndex++)))
+    throw new AssertionError("World and item starter geometry differ");
+  }
+  if (bodyIndex != bodyElements.size()) throw new AssertionError("Unexpected world geometry");
+  if (!body.get("render_type").getAsString().equals("minecraft:cutout"))
+   throw new AssertionError("Starter recess requires alpha cutout");
   var transform = new StarterBlockEntity.StarterValueBoxTransform();
   for (var facing : net.minecraft.core.Direction.values()) {
    var state = net.minecraft.world.level.block.Blocks.DISPENSER.defaultBlockState().setValue(StarterBlock.FACING, facing);
@@ -30,6 +44,19 @@ public final class StarterTest {
     if (Math.abs(bounds.max(axis) - bounds.min(axis) - expected) > 1e-8)
      throw new AssertionError("Starter collision dimensions: " + facing);
    }
+   var variants = com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(
+       java.nio.file.Path.of("src/main/resources/assets/createpowertrain/blockstates/starter.json")))
+       .getAsJsonObject().getAsJsonObject("variants");
+   var variant = variants.getAsJsonObject("facing=" + facing.getSerializedName());
+   int rx = variant.has("x") ? variant.get("x").getAsInt() : 0;
+   int ry = variant.has("y") ? variant.get("y").getAsInt() : 0;
+   var modelDirection = new org.joml.Vector3f(0, 0, 1);
+   net.minecraft.client.resources.model.BlockModelRotation.by(rx, ry).getRotation().getLeftRotation().transform(modelDirection);
+   if (modelDirection.distance(facing.getStepX(), facing.getStepY(), facing.getStepZ()) > 1e-5)
+    throw new AssertionError("Starter body/output facing mismatch: " + facing);
+   for (var side : net.minecraft.core.Direction.values())
+    if (block.hasShaftTowards(null, net.minecraft.core.BlockPos.ZERO, state, side) != (side == facing))
+     throw new AssertionError("Starter output on wrong side: " + facing);
    int panels = 0;
    for (var side : net.minecraft.core.Direction.values()) {
     if (!transform.isSideActive(state, side)) continue;
@@ -37,7 +64,7 @@ public final class StarterTest {
     var offset = transform.getLocalOffset(null, net.minecraft.core.BlockPos.ZERO, state);
     double surface = offset.get(side.getAxis());
     double expected = side.getAxisDirection() == net.minecraft.core.Direction.AxisDirection.POSITIVE
-      ? 13.01 / 16 : 1 - 13.01 / 16;
+      ? 14.01 / 16 : 1 - 14.01 / 16;
     if (Math.abs(surface - expected) > 1e-6)
      throw new AssertionError("Control does not align with panel: " + facing);
    }
