@@ -126,9 +126,7 @@ public class FireHoseBlock extends WrenchableDirectionalBlock
 		if (!(level.getBlockEntity(pos) instanceof FireHoseBlockEntity hose))
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
-		boolean changed = hose.setHoseAppearance(appearance);
-		if (changed && !player.getAbilities().instabuild)
-			stack.shrink(1);
+		hose.setHoseAppearance(appearance);
 		return ItemInteractionResult.SUCCESS;
 	}
 

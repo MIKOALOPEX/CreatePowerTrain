@@ -3,7 +3,7 @@
   "category": "building",
   "ingredients": [
     {
-      "item": "createpowertrain:physical_fire_hose"
+      "item": "createpowertrain:physical_fluid_hose"
     },
     {
       "item": "create:zinc_ingot"

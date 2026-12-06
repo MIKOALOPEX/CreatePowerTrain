@@ -4,6 +4,11 @@
     "createpowertrain:rocker",
     "createpowertrain:copycat_multidirectional_trapdoor",
     "createpowertrain:copycat_short_sliding_door",
-    "createpowertrain:copycat_short_folding_door"
+    "createpowertrain:copycat_short_folding_door",
+    "createpowertrain:ball_coupling_base",
+    "createpowertrain:ball_coupling_top",
+    "createpowertrain:contraption_controller",
+    "createpowertrain:smart_rope_connector",
+    "createpowertrain:hose_bracket"
   ]
 }

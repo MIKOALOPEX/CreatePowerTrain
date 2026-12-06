@@ -66,7 +66,7 @@ public final class HoseWaterFlowProtectionTest {
             register(blockRegistry, "water_protection_control", vulnerable);
             for (int i = 0; i < physical.length; i++) {
                 physical[i] = new PhysicalHoseBlock(BlockBehaviour.Properties.of(), widths[i]);
-                register(blockRegistry, "water_protection_physical_fire_hose_" + widths[i], physical[i]);
+                register(blockRegistry, "water_protection_physical_fluid_hose_" + widths[i], physical[i]);
             }
         } finally {
             blockRegistry.freeze();

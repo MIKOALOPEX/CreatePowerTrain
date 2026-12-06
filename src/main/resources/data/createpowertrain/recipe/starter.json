@@ -1,0 +1,76 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "DEF",
+    " H "
+  ],
+  "key": {
+    "B": {
+      "item": "create:iron_sheet"
+    },
+    "D": {
+      "item": "create:iron_sheet"
+    },
+    "E": [
+      {
+        "item": "simulated:white_portable_engine"
+      },
+      {
+        "item": "simulated:orange_portable_engine"
+      },
+      {
+        "item": "simulated:magenta_portable_engine"
+      },
+      {
+        "item": "simulated:light_blue_portable_engine"
+      },
+      {
+        "item": "simulated:yellow_portable_engine"
+      },
+      {
+        "item": "simulated:lime_portable_engine"
+      },
+      {
+        "item": "simulated:pink_portable_engine"
+      },
+      {
+        "item": "simulated:gray_portable_engine"
+      },
+      {
+        "item": "simulated:light_gray_portable_engine"
+      },
+      {
+        "item": "simulated:cyan_portable_engine"
+      },
+      {
+        "item": "simulated:purple_portable_engine"
+      },
+      {
+        "item": "simulated:blue_portable_engine"
+      },
+      {
+        "item": "simulated:brown_portable_engine"
+      },
+      {
+        "item": "simulated:green_portable_engine"
+      },
+      {
+        "item": "simulated:red_portable_engine"
+      },
+      {
+        "item": "simulated:black_portable_engine"
+      }
+    ],
+    "F": {
+      "item": "create:iron_sheet"
+    },
+    "H": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "result": {
+    "id": "createpowertrain:starter",
+    "count": 1
+  }
+}

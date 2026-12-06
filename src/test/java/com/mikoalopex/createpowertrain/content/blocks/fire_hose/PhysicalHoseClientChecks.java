@@ -63,7 +63,7 @@ public final class PhysicalHoseClientChecks {
         for (var block : List.of(PhysicalHoses.SMALL.get(), PhysicalHoses.MEDIUM.get(), PhysicalHoses.LARGE.get())) {
             for (String color : new String[] {"", "_black"}) {
                 for (String part : new String[] {"a", "mid", "b"}) {
-                    var id = ModelResourceLocation.standalone(CreatePowertrain.path("block/physical_fire_hose/" + block.defaultBlockState().getValue(com.mikoalopex.createpowertrain.content.blocks.physical_hose.PhysicalHoseBlock.SIZE).width + "_" + part + color));
+                    var id = ModelResourceLocation.standalone(CreatePowertrain.path("block/physical_fluid_hose/" + block.defaultBlockState().getValue(com.mikoalopex.createpowertrain.content.blocks.physical_hose.PhysicalHoseBlock.SIZE).width + "_" + part + color));
                     var model = mc.getModelManager().getModel(id);
                     if (model == mc.getModelManager().getMissingModel()) throw new AssertionError("Missing model " + id);
                     var quads = model.getQuads(null, null, RandomSource.create(0));

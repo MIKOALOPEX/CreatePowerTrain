@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "createpowertrain:physical_fire_hose"
+          "name": "createpowertrain:physical_fluid_hose"
         }
       ],
       "conditions": [

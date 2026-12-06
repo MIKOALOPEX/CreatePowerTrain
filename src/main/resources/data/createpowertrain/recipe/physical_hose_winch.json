@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "DE ",
+    " H "
+  ],
+  "key": {
+    "B": {
+      "item": "create:iron_sheet"
+    },
+    "E": {
+      "item": "create:shaft"
+    },
+    "H": {
+      "item": "create:industrial_iron_block"
+    },
+    "D": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "id": "createpowertrain:physical_hose_winch",
+    "count": 1
+  }
+}

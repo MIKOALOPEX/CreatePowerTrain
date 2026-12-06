@@ -8,12 +8,18 @@
     "createpowertrain:rope_connector_master",
     "createpowertrain:rope_latch",
     "createpowertrain:rope_hook",
-    "createpowertrain:physical_fire_hose",
-    "createpowertrain:physical_fire_hose_4",
-    "createpowertrain:physical_fire_hose_6",
-    "createpowertrain:physical_fire_hose_8",
+    "createpowertrain:physical_fluid_hose",
+    "createpowertrain:physical_fluid_hose_4",
+    "createpowertrain:physical_fluid_hose_6",
+    "createpowertrain:physical_fluid_hose_8",
     "createpowertrain:copycat_physical_hose",
     "createpowertrain:starter",
-    "createpowertrain:physical_hose_winch"
+    "createpowertrain:physical_hose_winch",
+    "createpowertrain:shaft_connector",
+    "createpowertrain:ball_coupling_base",
+    "createpowertrain:ball_coupling_top",
+    "createpowertrain:contraption_controller",
+    "createpowertrain:smart_rope_connector",
+    "createpowertrain:hose_bracket"
   ]
 }

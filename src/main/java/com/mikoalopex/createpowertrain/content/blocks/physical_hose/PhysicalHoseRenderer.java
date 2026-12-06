@@ -34,10 +34,10 @@ public class PhysicalHoseRenderer extends SafeBlockEntityRenderer<PhysicalHoseBl
             for (String color : new String[] {"", "_black"})
                 for (String part : new String[] {"a", "mid", "b"}) {
                     String name = width + "_" + part + color;
-                    MODELS.put(name, PartialModel.of(CreatePowertrain.path("block/physical_fire_hose/" + name)));
+                    MODELS.put(name, PartialModel.of(CreatePowertrain.path("block/physical_fluid_hose/" + name)));
                 }
         for (int width : new int[] {4, 6, 8})
-            MODELS.put(width + "_head", PartialModel.of(CreatePowertrain.path("block/physical_fire_hose/" + width + "_head")));
+            MODELS.put(width + "_head", PartialModel.of(CreatePowertrain.path("block/physical_fluid_hose/" + width + "_head")));
         for (int width : new int[] {4, 6, 8})
             for (String part : new String[] {"a", "mid", "b", "head"})
                 MODELS.put("copycat_" + width + "_" + part,

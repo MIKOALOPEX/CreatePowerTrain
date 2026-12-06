@@ -7,11 +7,10 @@ import org.jetbrains.annotations.NotNull;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.ValueBoxTransform;
-import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.INamedIconOptions;
-import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollOptionBehaviour;
-import com.simibubi.create.foundation.gui.AllIcons;
+import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
+import com.simibubi.create.content.kinetics.motor.CreativeMotorBlockEntity;
+import com.simibubi.create.content.kinetics.motor.KineticScrollValueBehaviour;
 
-import net.createmod.catnip.lang.Lang;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -32,7 +31,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 
 /**
  * Gunpowder starter. One gunpowder starts a five second generation phase at
- * 256 RPM / 1600 SU, followed by a thirty second cooldown.
+ * the configured speed, followed by a thirty second cooldown.
  *
  * <p>The activation time is stored as an absolute game time timestamp and all
  * phases are derived from it. A chunk that is unloaded during a cycle therefore
@@ -44,18 +43,17 @@ public class StarterBlockEntity extends GeneratingKineticBlockEntity {
 
     private static final int ACTIVE_TICKS = 5 * 20;
     private static final int COOLDOWN_TICKS = 30 * 20;
-    private static final float OUTPUT_SPEED = 256.0f;
-    // Create multiplies a generator's capacity coefficient by |generated speed| in RPM.
-    // 6.25 * 256 RPM = 1600 SU.
-    private static final float OUTPUT_STRESS_COEFFICIENT = 1600.0f / OUTPUT_SPEED;
+    private static final int MAX_SPEED = CreativeMotorBlockEntity.MAX_SPEED;
+    private static final float OUTPUT_STRESS_COEFFICIENT = 2048.0f / MAX_SPEED;
+    private static final String SPEED_CONTROL_TAG = "StarterSpeedControl";
 
     private static final String ACTIVATION_TICK_TAG = "ActivationTick";
     private static final String COOLING_DOWN_KEY = "createpowertrain.starter.cooling_down";
-    private static final String ROTATION_DIRECTION_KEY = "createpowertrain.starter.rotation_direction";
+    private static final String ROTATION_SPEED_KEY = "createpowertrain.starter.rotation_speed";
 
     private final IItemHandler itemHandler = new StarterItemHandler();
 
-    private ScrollOptionBehaviour<RotationDirection> directionControl;
+    private ScrollValueBehaviour speedControl;
     private long activationTick = -1;
     private State lastState = State.IDLE;
 
@@ -69,13 +67,15 @@ public class StarterBlockEntity extends GeneratingKineticBlockEntity {
 
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
-        directionControl = new ScrollOptionBehaviour<>(RotationDirection.class,
-            Component.translatable(ROTATION_DIRECTION_KEY), this, new StarterValueBoxTransform());
-        directionControl.withCallback(value -> {
+        speedControl = new KineticScrollValueBehaviour(
+            Component.translatable(ROTATION_SPEED_KEY), this, new StarterValueBoxTransform());
+        speedControl.between(-MAX_SPEED, MAX_SPEED);
+        speedControl.value = MAX_SPEED;
+        speedControl.withCallback(value -> {
             if (getState() == State.ACTIVE)
                 updateGeneratedRotation();
         });
-        behaviours.add(directionControl);
+        behaviours.add(speedControl);
     }
 
     /**
@@ -139,7 +139,8 @@ public class StarterBlockEntity extends GeneratingKineticBlockEntity {
 
     @Override
     public float getGeneratedSpeed() {
-        return getState() == State.ACTIVE ? getDirection() * OUTPUT_SPEED : 0;
+        return getState() == State.ACTIVE
+            ? convertToDirection(speedControl.getValue(), getBlockState().getValue(StarterBlock.FACING)) : 0;
     }
 
     @Override
@@ -150,10 +151,6 @@ public class StarterBlockEntity extends GeneratingKineticBlockEntity {
         }
         lastCapacityProvided = OUTPUT_STRESS_COEFFICIENT;
         return OUTPUT_STRESS_COEFFICIENT;
-    }
-
-    private int getDirection() {
-        return directionControl.get() == RotationDirection.CLOCKWISE ? 1 : -1;
     }
 
     /**
@@ -181,6 +178,7 @@ public class StarterBlockEntity extends GeneratingKineticBlockEntity {
             tag.putLong(ACTIVATION_TICK_TAG, activationTick);
         else
             tag.remove(ACTIVATION_TICK_TAG);
+        tag.putBoolean(SPEED_CONTROL_TAG, true);
         super.write(tag, registries, clientPacket);
     }
 
@@ -188,6 +186,11 @@ public class StarterBlockEntity extends GeneratingKineticBlockEntity {
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         activationTick = tag.contains(ACTIVATION_TICK_TAG) ? tag.getLong(ACTIVATION_TICK_TAG) : -1;
         super.read(tag, registries, clientPacket);
+        if (!tag.getBoolean(SPEED_CONTROL_TAG)) {
+            // Older saves stored a direction ordinal in the shared scroll-value field.
+            int legacySpeed = tag.getInt("ScrollValue") == 0 ? MAX_SPEED : -MAX_SPEED;
+            speedControl.value = (int) convertToDirection(legacySpeed, getBlockState().getValue(StarterBlock.FACING));
+        }
 
         // Ask the generating base class to reconcile speed and network from the
         // restored timestamp on the next tick. This also covers stale saved speed
@@ -275,30 +278,6 @@ public class StarterBlockEntity extends GeneratingKineticBlockEntity {
         @Override
         public float getScale() {
             return 0.375f;
-        }
-    }
-
-    public enum RotationDirection implements INamedIconOptions {
-
-        CLOCKWISE(AllIcons.I_REFRESH),
-        COUNTER_CLOCKWISE(AllIcons.I_ROTATE_CCW);
-
-        private final String translationKey;
-        private final AllIcons icon;
-
-        RotationDirection(AllIcons icon) {
-            this.icon = icon;
-            this.translationKey = "create.generic." + Lang.asId(name());
-        }
-
-        @Override
-        public AllIcons getIcon() {
-            return icon;
-        }
-
-        @Override
-        public String getTranslationKey() {
-            return translationKey;
         }
     }
 

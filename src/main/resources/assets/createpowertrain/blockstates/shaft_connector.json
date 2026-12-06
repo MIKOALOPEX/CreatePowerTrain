@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createpowertrain:block/shaft_connector/block"
+    }
+  }
+}

@@ -1,9 +1,11 @@
 package com.mikoalopex.createpowertrain.content.kinetics.coupling;
 
 import java.util.*;
+import com.mikoalopex.createpowertrain.content.kinetics.shaft_connector.ShaftConnectorBlockEntity;
 import com.simibubi.create.content.kinetics.KineticNetwork;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -13,24 +15,28 @@ import com.mikoalopex.createpowertrain.CreatePowertrain;
 /** Bridges Create kinetic networks while the corresponding physical coupling remains active. */
 @EventBusSubscriber(modid = CreatePowertrain.MODID)
 public final class CouplingKinetics {
-    private record Edge(BallCouplingBlockEntity a, BallCouplingBlockEntity b) {}
+    private record Edge(KineticBlockEntity a, KineticBlockEntity b) {}
     private record Totals(float capacity, float stress) {}
-    private record Step(BallCouplingBlockEntity node, float factor) {}
+    private record Step(KineticBlockEntity node, float factor) {}
     private static final Map<MinecraftServer, CouplingKinetics> SERVERS = new IdentityHashMap<>();
-    private final Map<BallCouplingBlockEntity, Edge> edges = new IdentityHashMap<>();
-    private final Map<BallCouplingBlockEntity, Float> drives = new IdentityHashMap<>();
+    private final Map<KineticBlockEntity, Edge> edges = new IdentityHashMap<>();
+    private final Map<KineticBlockEntity, Float> drives = new IdentityHashMap<>();
     private final Map<KineticNetwork, Totals> additions = new IdentityHashMap<>();
     private boolean nativeRead;
     private boolean updating;
-    private final Set<BallCouplingBlockEntity> conflicts = Collections.newSetFromMap(new IdentityHashMap<>());
+    private final Set<KineticBlockEntity> conflicts = Collections.newSetFromMap(new IdentityHashMap<>());
 
     private static CouplingKinetics of(KineticBlockEntity be) {
         return be.getLevel() == null || be.getLevel().isClientSide ? null : SERVERS.get(be.getLevel().getServer());
     }
-    public static float generated(BallCouplingBlockEntity be) {
+    public static float generated(KineticBlockEntity be) {
         
         CouplingKinetics service = of(be);
         return service == null || service.nativeRead ? 0 : service.drives.getOrDefault(be, 0f);
+    }
+    private static boolean active(KineticBlockEntity be) {
+        if (be instanceof BallCouplingBlockEntity ball) return ball.active();
+        return be instanceof ShaftConnectorBlockEntity shaft && shaft.active();
     }
     public static float extra(KineticNetwork network, boolean capacity) {
         if (com.mikoalopex.createpowertrain.compatibility.KineticReadScope.active()) return 0;
@@ -71,16 +77,16 @@ public final class CouplingKinetics {
         }
         return found;
     }
-    public static void connect(BallCouplingBlockEntity a, BallCouplingBlockEntity b) {
-        if (!a.active() || !b.active()
+    public static void connect(KineticBlockEntity a, KineticBlockEntity b) {
+        if (!active(a) || !active(b)
                 || a.getLevel() == null || a.getLevel().isClientSide) return;
         CouplingKinetics service = SERVERS.computeIfAbsent(a.getLevel().getServer(), s -> new CouplingKinetics());
         service.edges.put(a, new Edge(a, b));
     }
-    public static void disconnect(BallCouplingBlockEntity endpoint) {
+    public static void disconnect(KineticBlockEntity endpoint) {
         CouplingKinetics service = of(endpoint);
         if (service == null) return;
-        Set<BallCouplingBlockEntity> affected = new HashSet<>();
+        Set<KineticBlockEntity> affected = new HashSet<>();
         affected.add(endpoint);
         boolean expanded;
         do {
@@ -129,7 +135,7 @@ public final class CouplingKinetics {
             .anyMatch(source -> !source.isRemoved() && source.getGeneratedSpeed()!=0); }
         finally { nativeRead = false; }
     }
-    private void drive(BallCouplingBlockEntity be,float speed) {
+    private void drive(KineticBlockEntity be,float speed) {
         float previous = drives.getOrDefault(be,0f);
         if (drives.containsKey(be) && same(previous,speed)) return;
         be.detachKinetics();
@@ -143,7 +149,7 @@ public final class CouplingKinetics {
         be.setChanged();
         be.sendData();
     }
-    private void stop(BallCouplingBlockEntity be) {
+    private void stop(KineticBlockEntity be) {
         Float previous = drives.get(be);
         if (previous == null) return;
         if (!live(be)) { drives.remove(be); return; }
@@ -164,14 +170,14 @@ public final class CouplingKinetics {
         finally { updating = false; }
     }
     private void updateAll() {
-        edges.values().removeIf(e -> !live(e.a)||!live(e.b)||!e.a.active()||!e.b.active());
-        Set<BallCouplingBlockEntity> keep = Collections.newSetFromMap(new IdentityHashMap<>());
+        edges.values().removeIf(e -> !live(e.a)||!live(e.b)||!active(e.a)||!active(e.b));
+        Set<KineticBlockEntity> keep = Collections.newSetFromMap(new IdentityHashMap<>());
         Map<KineticNetwork, Totals> next = new IdentityHashMap<>();
         List<Edge> remaining = new ArrayList<>(edges.values());
         while (!remaining.isEmpty()) {
             List<Edge> component = new ArrayList<>();
             component.add(remaining.removeFirst());
-            Set<BallCouplingBlockEntity> nodes = new LinkedHashSet<>();
+            Set<KineticBlockEntity> nodes = new LinkedHashSet<>();
             nodes.add(component.getFirst().a);
             nodes.add(component.getFirst().b);
             boolean expanded;
@@ -191,16 +197,16 @@ public final class CouplingKinetics {
         additions.putAll(next);
         changed.forEach(KineticNetwork::updateNetwork);
     }
-    private void update(List<Edge> links,Set<BallCouplingBlockEntity> nodes,Set<BallCouplingBlockEntity> keep,Map<KineticNetwork,Totals> totals) {
-        Map<BallCouplingBlockEntity,List<Step>> graph=new IdentityHashMap<>();
+    private void update(List<Edge> links,Set<KineticBlockEntity> nodes,Set<KineticBlockEntity> keep,Map<KineticNetwork,Totals> totals) {
+        Map<KineticBlockEntity,List<Step>> graph=new IdentityHashMap<>();
         nodes.forEach(n -> graph.put(n,new ArrayList<>()));
         for (Edge e:links) {
             // Create speeds use the positive axis, independent of the block's facing sign.
-            float ratio = -e.a.getBlockState().getValue(BallCouplingBlock.FACING).getAxisDirection().getStep()
-                * e.b.getBlockState().getValue(BallCouplingBlock.FACING).getAxisDirection().getStep();
+            float ratio = -e.a.getBlockState().getValue(BlockStateProperties.FACING).getAxisDirection().getStep()
+                * e.b.getBlockState().getValue(BlockStateProperties.FACING).getAxisDirection().getStep();
             graph.get(e.a).add(new Step(e.b,ratio)); graph.get(e.b).add(new Step(e.a,ratio));
         }
-        Map<KineticNetwork,BallCouplingBlockEntity> representatives=new IdentityHashMap<>();
+        Map<KineticNetwork,KineticBlockEntity> representatives=new IdentityHashMap<>();
         for (var n:nodes) if(n.hasNetwork()) {
             var first=representatives.putIfAbsent(n.getOrCreateNetwork(),n);
             if(first!=null) {
@@ -208,8 +214,8 @@ public final class CouplingKinetics {
                 graph.get(first).add(new Step(n,ratio));graph.get(n).add(new Step(first,1/ratio));
             }
         }
-        Map<BallCouplingBlockEntity,Float> factors=new IdentityHashMap<>();
-        ArrayDeque<BallCouplingBlockEntity> queue=new ArrayDeque<>();
+        Map<KineticBlockEntity,Float> factors=new IdentityHashMap<>();
+        ArrayDeque<KineticBlockEntity> queue=new ArrayDeque<>();
         var root=nodes.iterator().next(); factors.put(root,1f);queue.add(root);
         while(!queue.isEmpty()) {
             var node=queue.remove();

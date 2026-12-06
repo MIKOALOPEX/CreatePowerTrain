@@ -44,6 +44,7 @@ public class Config {
 	private static final ModConfigSpec.IntValue HEAT_CLEAR_RADIUS;
 	private static final ModConfigSpec.IntValue FULL_SWEEP_INTERVAL;
 	private static final ModConfigSpec.IntValue HOSE_MAX_LENGTH;
+	private static final ModConfigSpec.IntValue SHAFT_CONNECTOR_MAX_LENGTH;
 	private static final ModConfigSpec.DoubleValue HOSE_SNAP_MULTIPLIER;
 	private static final ModConfigSpec.IntValue HOSE_TANK_CAPACITY;
 	private static final ModConfigSpec.IntValue HOSE_CONNECTOR_COOLDOWN_SECONDS;
@@ -229,6 +230,12 @@ public class Config {
 			.defineInRange("connectorCooldownSeconds", 5, 0, 30);
 		BUILDER.pop();
 
+		BUILDER.push("ShaftConnector");
+		SHAFT_CONNECTOR_MAX_LENGTH = BUILDER
+			.comment("Maximum pairing distance in blocks (1-256). Connected shafts flash red and disconnect after 3 seconds beyond this distance plus 2 blocks.")
+			.defineInRange("shaftConnectorMaxLength", 16, 1, 256);
+		BUILDER.pop();
+
 		BUILDER.push("FireHosePressure");
 		HOSE_PUMP_SCAN_INTERVAL = BUILDER
 			.comment("Ticks between fire hose source scans (1-100). Lower updates pump direction and adjacent hose chains faster, but costs more CPU.")
@@ -390,6 +397,7 @@ public class Config {
 	public static int heatClearRadius;
 	public static int fullSweepInterval;
 	public static int hoseMaxLength;
+	public static int shaftConnectorMaxLength;
 	public static double hoseSnapMultiplier;
 	public static int hoseTankCapacity;
 	public static int hoseConnectorCooldownSeconds = 5;
@@ -479,6 +487,7 @@ public class Config {
 		heatClearRadius = HEAT_CLEAR_RADIUS.get();
 		fullSweepInterval = FULL_SWEEP_INTERVAL.get();
 		hoseMaxLength = HOSE_MAX_LENGTH.get();
+		shaftConnectorMaxLength = SHAFT_CONNECTOR_MAX_LENGTH.get();
 		hoseSnapMultiplier = HOSE_SNAP_MULTIPLIER.get();
 		hoseTankCapacity = HOSE_TANK_CAPACITY.get();
 		hoseConnectorCooldownSeconds = HOSE_CONNECTOR_COOLDOWN_SECONDS.get();

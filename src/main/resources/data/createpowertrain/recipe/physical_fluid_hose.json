@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AB ",
+    "DE ",
+    "   "
+  ],
+  "key": {
+    "A": {
+      "item": "simulated:rope_coupling"
+    },
+    "B": {
+      "item": "minecraft:dried_kelp"
+    },
+    "D": {
+      "item": "minecraft:dried_kelp"
+    },
+    "E": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "id": "createpowertrain:physical_fluid_hose",
+    "count": 2
+  }
+}

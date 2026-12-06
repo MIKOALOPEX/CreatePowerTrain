@@ -80,8 +80,14 @@ public final class HosePlacementPreview {
         if (minecraft.level == null || minecraft.player == null) {
             return;
         }
-        Direction sourceFacing = source.getBlockState().getValue(FireHoseBlock.FACING);
-        Vec3 sourceLocal = port(source);
+        render(sourcePos, port(source), targetReference, targetLocal, valid, sourceColor, keyPrefix);
+    }
+
+    /** Draws the hose placement markers for explicit endpoint anchors. */
+    public static void render(BlockPos sourcePos, Vec3 sourceLocal, BlockPos targetReference,
+            Vec3 targetLocal, boolean valid, int sourceColor, String keyPrefix) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.level == null || minecraft.player == null) return;
         Vec3 start = world(minecraft.level, sourcePos, sourceLocal);
         Vec3 end = world(minecraft.level, targetReference, targetLocal);
 
