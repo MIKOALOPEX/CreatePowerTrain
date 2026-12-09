@@ -5,7 +5,7 @@
         "facing": "south",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "0"
       },
       "apply": {
@@ -17,7 +17,7 @@
         "facing": "south",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "1"
       },
       "apply": {
@@ -29,7 +29,7 @@
         "facing": "south",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "2"
       },
       "apply": {
@@ -41,7 +41,7 @@
         "facing": "south",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "3"
       },
       "apply": {
@@ -481,7 +481,7 @@
         "facing": "west",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "0"
       },
       "apply": {
@@ -494,7 +494,7 @@
         "facing": "west",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "1"
       },
       "apply": {
@@ -507,7 +507,7 @@
         "facing": "west",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "2"
       },
       "apply": {
@@ -520,7 +520,7 @@
         "facing": "west",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "3"
       },
       "apply": {
@@ -997,7 +997,7 @@
         "facing": "north",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "0"
       },
       "apply": {
@@ -1010,7 +1010,7 @@
         "facing": "north",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "1"
       },
       "apply": {
@@ -1023,7 +1023,7 @@
         "facing": "north",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "2"
       },
       "apply": {
@@ -1036,7 +1036,7 @@
         "facing": "north",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "3"
       },
       "apply": {
@@ -1513,7 +1513,7 @@
         "facing": "east",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "0"
       },
       "apply": {
@@ -1526,7 +1526,7 @@
         "facing": "east",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "1"
       },
       "apply": {
@@ -1539,7 +1539,7 @@
         "facing": "east",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "2"
       },
       "apply": {
@@ -1552,7 +1552,7 @@
         "facing": "east",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "3"
       },
       "apply": {
@@ -2029,7 +2029,7 @@
         "facing": "up",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "0"
       },
       "apply": {
@@ -2042,7 +2042,7 @@
         "facing": "up",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "1"
       },
       "apply": {
@@ -2055,7 +2055,7 @@
         "facing": "up",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "2"
       },
       "apply": {
@@ -2068,7 +2068,7 @@
         "facing": "up",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "3"
       },
       "apply": {
@@ -2545,7 +2545,7 @@
         "facing": "down",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "0"
       },
       "apply": {
@@ -2558,7 +2558,7 @@
         "facing": "down",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "1"
       },
       "apply": {
@@ -2571,7 +2571,7 @@
         "facing": "down",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "2"
       },
       "apply": {
@@ -2584,7 +2584,7 @@
         "facing": "down",
         "caps": "0",
         "joins": "0",
-        "slider": "0|2",
+        "slider": "0|2|3",
         "roll": "3"
       },
       "apply": {
@@ -3053,6 +3053,266 @@
       },
       "apply": {
         "model": "createpowertrain:block/linear_guideway/slider_roll3",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "slider": "3",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "slider": "3",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft_roll1"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "slider": "3",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft_roll2"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "slider": "3",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft_roll3"
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "slider": "3",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "slider": "3",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft_roll1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "slider": "3",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft_roll2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "slider": "3",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft_roll3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "slider": "3",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "slider": "3",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft_roll1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "slider": "3",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft_roll2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "slider": "3",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft_roll3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "slider": "3",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "slider": "3",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft_roll1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "slider": "3",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft_roll2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "slider": "3",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft_roll3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "slider": "3",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "slider": "3",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft_roll1",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "slider": "3",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft_roll2",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "slider": "3",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft_roll3",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "slider": "3",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "slider": "3",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft_roll1",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "slider": "3",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft_roll2",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "slider": "3",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_shaft_roll3",
         "x": 270
       }
     }

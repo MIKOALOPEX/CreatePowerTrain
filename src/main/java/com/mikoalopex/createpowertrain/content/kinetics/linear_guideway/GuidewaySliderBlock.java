@@ -1,6 +1,10 @@
 package com.mikoalopex.createpowertrain.content.kinetics.linear_guideway;
 
 import com.simibubi.create.foundation.block.IBE;
+import com.simibubi.create.content.kinetics.base.KineticBlock;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import dev.ryanhcode.sable.api.block.BlockSubLevelCollisionShape;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
@@ -17,14 +21,33 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public final class GuidewaySliderBlock extends Block implements IBE<GuidewaySliderEntity>, BlockSubLevelCollisionShape {
+public final class GuidewaySliderBlock extends KineticBlock implements IBE<GuidewaySliderEntity>, BlockSubLevelCollisionShape {
+    static final BooleanProperty HEAD_SHAFT = BooleanProperty.create("head_shaft");
     static final DirectionProperty FACING = BlockStateProperties.FACING;
 
-    GuidewaySliderBlock(Properties properties) { super(properties); }
+    GuidewaySliderBlock(Properties properties) {
+        super(properties);
+        registerDefaultState(defaultBlockState().setValue(HEAD_SHAFT, false));
+    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, GuidewayBlock.ROLL);
+        builder.add(FACING, GuidewayBlock.ROLL, HEAD_SHAFT);
+    }
+
+    static Direction headDirection(BlockState state) {
+        return GuidewayShapes.top(state.getValue(FACING), state.getValue(GuidewayBlock.ROLL));
+    }
+
+    @Override
+    public boolean hasShaftTowards(LevelReader level, BlockPos pos,
+            BlockState state, Direction side) {
+        return state.getValue(HEAD_SHAFT) && side == headDirection(state);
+    }
+
+    @Override
+    public Direction.Axis getRotationAxis(BlockState state) {
+        return headDirection(state).getAxis();
     }
 
     @Override

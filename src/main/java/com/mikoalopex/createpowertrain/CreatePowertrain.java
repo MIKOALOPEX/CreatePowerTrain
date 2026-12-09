@@ -1,5 +1,6 @@
 package com.mikoalopex.createpowertrain;
 import com.mikoalopex.createpowertrain.content.kinetics.linear_guideway.GuidewayShaftRenderer;
+import com.mikoalopex.createpowertrain.content.kinetics.linear_guideway.GuidewaySliderRenderer;
 import com.mikoalopex.createpowertrain.content.kinetics.shaft_connector.*;
 import com.mikoalopex.createpowertrain.content.kinetics.linear_guideway.Guideways;
 import com.mikoalopex.createpowertrain.content.kinetics.starter.*;
@@ -261,6 +262,7 @@ public static final DeferredHolder<EntityType<?>, EntityType<ContraptionControll
  event.registerBlockEntityRenderer(Rockers.BLOCK_ENTITY.get(),com.mikoalopex.createpowertrain.content.kinetics.rocker.RockerRenderer::new);
  event.registerBlockEntityRenderer(StarterRegistration.BLOCK_ENTITY.get(),StarterRenderer::new);
  event.registerBlockEntityRenderer(Guideways.TRACK_ENTITY.get(),GuidewayShaftRenderer::new);
+ event.registerBlockEntityRenderer(Guideways.SLIDER_ENTITY.get(),GuidewaySliderRenderer::new);
  event.registerBlockEntityRenderer(ShaftConnectors.BLOCK_ENTITY.get(),ShaftConnectorRenderer::new);
  event.registerBlockEntityRenderer(CONTROLLER_BE.get(),ContraptionControllerRenderer::new);
  event.registerEntityRenderer(CONTROLLER_CONTRAPTION.get(),com.mikoalopex.createpowertrain.client.ContraptionControllerEntityRenderer::new);

@@ -122,11 +122,14 @@ final class GuidewayTopology {
 
     static void changeSlot(ServerLevel level, BlockPos pos, BlockState state, int end, Player player) {
         if (end == 0) {
-            if (state.getValue(SLIDER) == EMPTY && lockWouldOverlap(level, pos)) {
+            if (!player.isShiftKeyDown() && state.getValue(SLIDER) == EMPTY && lockWouldOverlap(level, pos)) {
                 message(player, "occupied");
                 return;
             }
-            set(level, pos, state.setValue(SLIDER, state.getValue(SLIDER) == EMPTY ? INSERTED_SLIDER : EMPTY));
+            int current = state.getValue(SLIDER);
+            int next = player.isShiftKeyDown() ? EMPTY
+                : current == EMPTY || current == SHAFT_SLIDER ? INSERTED_SLIDER : SHAFT_SLIDER;
+            set(level, pos, state.setValue(SLIDER, next));
             return;
         }
         Direction side = end > 0 ? state.getValue(FACING) : state.getValue(FACING).getOpposite();

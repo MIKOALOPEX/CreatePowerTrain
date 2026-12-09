@@ -31,6 +31,7 @@ public final class GuidewayShaftRenderer extends KineticBlockEntityRenderer<Guid
     @Override
     protected void renderSafe(GuidewayBlockEntity be, float partial, PoseStack pose, MultiBufferSource buffers,
             int light, int overlay) {
+        GuidewaySliderRenderer.renderEmbeddedHead(be, pose, buffers, light, overlay);
         var state = be.getBlockState();
         if (!state.getValue(GuidewayBlock.SHAFT)) return;
         Direction facing = state.getValue(GuidewayBlock.FACING);

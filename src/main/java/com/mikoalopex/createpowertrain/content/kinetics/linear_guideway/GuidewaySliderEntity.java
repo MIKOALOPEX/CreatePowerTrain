@@ -15,8 +15,8 @@ import com.mikoalopex.createpowertrain.integration.sable.SableStructureCallbacks
 import com.simibubi.create.api.contraption.BlockMovementChecks;
 import com.simibubi.create.content.contraptions.glue.SuperGlueEntity;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
-import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
-import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.api.stress.BlockStressValues;
 import com.verr1.synaxis.foundation.physics.BodyId;
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
@@ -51,7 +51,7 @@ import org.joml.Vector3d;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.phys.AABB;
 
-public final class GuidewaySliderEntity extends SmartBlockEntity implements BlockEntitySubLevelActor {
+public final class GuidewaySliderEntity extends KineticBlockEntity implements BlockEntitySubLevelActor {
     private UUID identity = UUID.randomUUID();
     private BlockPos reference;
     private UUID host;
@@ -82,7 +82,11 @@ public final class GuidewaySliderEntity extends SmartBlockEntity implements Bloc
     public GuidewaySliderEntity(BlockPos pos, BlockState state) { super(Guideways.SLIDER_ENTITY.get(), pos, state); }
 
     @Override
-    public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
+    public float calculateStressApplied() {
+        lastStressApplied = getBlockState().getValue(GuidewaySliderBlock.HEAD_SHAFT)
+            ? (float) BlockStressValues.getImpact(AllBlocks.GANTRY_CARRIAGE.get()) : 0;
+        return lastStressApplied;
+    }
 
     static void assemble(ServerLevel level, BlockPos pos, BlockState state, Player player) {
         GuidewayTopology.Segment section = GuidewayTopology.segment(level, pos, state);
@@ -94,7 +98,8 @@ public final class GuidewaySliderEntity extends SmartBlockEntity implements Bloc
         GuidewayTopology.beforeMove(level, pos, pos);
         boolean moved = false;
         try {
-            BlockState slider = Guideways.SLIDER.get().defaultBlockState().setValue(GuidewaySliderBlock.FACING, section.forward()).setValue(ROLL, state.getValue(ROLL));
+            BlockState slider = Guideways.SLIDER.get().defaultBlockState().setValue(GuidewaySliderBlock.FACING, section.forward()).setValue(ROLL, state.getValue(ROLL))
+                .setValue(GuidewaySliderBlock.HEAD_SHAFT, state.getValue(SLIDER) == SHAFT_SLIDER);
             if (level.setBlock(pos, slider, Block.UPDATE_CLIENTS)
                     && GuidewayTopology.blockEntity(level, pos) instanceof GuidewaySliderEntity entity) {
                 entity.reference = pos.immutable();
@@ -274,7 +279,8 @@ public final class GuidewaySliderEntity extends SmartBlockEntity implements Bloc
         boolean powered = !locked && state.getValue(SHAFT);
         double speed = 0;
         if (powered) {
-            float rpm = railEntity == null ? 0 : railEntity.getSpeed();
+            float rpm = (railEntity == null ? 0 : railEntity.getSpeed())
+                + (getBlockState().getValue(GuidewaySliderBlock.HEAD_SHAFT) ? getSpeed() : 0);
             speed = GuidewayDriveInputs.targetSpeed(server, cell,
                 20 * Mth.clamp(-KineticBlockEntity.convertToLinear(rpm), -.49f, .49f)
                     * direction.getAxisDirection().getStep());

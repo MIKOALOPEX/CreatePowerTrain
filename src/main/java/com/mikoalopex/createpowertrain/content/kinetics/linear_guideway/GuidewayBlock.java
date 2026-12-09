@@ -39,10 +39,10 @@ public final class GuidewayBlock extends DirectionalKineticBlock
     static final IntegerProperty ROLL = IntegerProperty.create("roll", 0, 3);
     static final IntegerProperty CAPS = IntegerProperty.create("caps", 0, 3);
     static final IntegerProperty JOINS = IntegerProperty.create("joins", 0, 3);
-    static final IntegerProperty SLIDER = IntegerProperty.create("slider", 0, 2);
+    static final IntegerProperty SLIDER = IntegerProperty.create("slider", 0, 3);
     static final IntegerProperty SHAFT_ENDS = IntegerProperty.create("shaft_ends", 0, 3);
     static final BooleanProperty SHAFT = BooleanProperty.create("shaft");
-    static final int EMPTY = 0, DEFAULT_SLIDER = 1, INSERTED_SLIDER = 2;
+    static final int EMPTY = 0, DEFAULT_SLIDER = 1, INSERTED_SLIDER = 2, SHAFT_SLIDER = 3;
 
     private static final int PLACEMENT_HELPER = PlacementHelpers.register(new ExtensionHelper());
 
