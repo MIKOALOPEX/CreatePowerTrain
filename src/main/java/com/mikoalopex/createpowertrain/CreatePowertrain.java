@@ -1,5 +1,7 @@
 package com.mikoalopex.createpowertrain;
+import com.mikoalopex.createpowertrain.content.kinetics.linear_guideway.GuidewayShaftRenderer;
 import com.mikoalopex.createpowertrain.content.kinetics.shaft_connector.*;
+import com.mikoalopex.createpowertrain.content.kinetics.linear_guideway.Guideways;
 import com.mikoalopex.createpowertrain.content.kinetics.starter.*;
 import com.mikoalopex.createpowertrain.content.blocks.rope_connector_master.RopeMasterBlock;
 import com.mikoalopex.createpowertrain.content.blocks.rope_connector_master.RopeMasterCompatibility;
@@ -197,7 +199,7 @@ public static final DeferredHolder<EntityType<?>, EntityType<ContraptionControll
 				.setShouldReceiveVelocityUpdates(true)
 				.build("createpowertrain:contraption_controller"));
  public static final DeferredHolder<CreativeModeTab,CreativeModeTab> CREATIVE_TAB=CREATIVE_MODE_TABS.register("tab",()->CreativeModeTab.builder().title(Component.translatable("itemGroup.createpowertrain")).icon(()->StarterRegistration.ITEM.get().getDefaultInstance()).displayItems((parameters,output)->{
- output.accept(ShaftConnectors.ITEM.get()); output.accept(Rockers.ITEM.get()); output.accept(StarterRegistration.ITEM.get()); output.accept(CopycatDoors.TRAPDOOR_ITEM.get()); output.accept(CopycatDoors.SLIDING_ITEM.get()); output.accept(CopycatDoors.FOLDING_ITEM.get());
+ output.accept(Guideways.ITEM.get()); output.accept(ShaftConnectors.ITEM.get()); output.accept(Rockers.ITEM.get()); output.accept(StarterRegistration.ITEM.get()); output.accept(CopycatDoors.TRAPDOOR_ITEM.get()); output.accept(CopycatDoors.SLIDING_ITEM.get()); output.accept(CopycatDoors.FOLDING_ITEM.get());
  output.accept(PhysicalHoses.ITEM.get()); output.accept(HoseWinches.ITEM.get());
  output.accept(PhysicalHoses.COPYCAT_ITEM.get());
  output.accept(BallCouplings.ITEM.get());
@@ -210,7 +212,7 @@ public static final DeferredHolder<EntityType<?>, EntityType<ContraptionControll
  }).build());
  public CreatePowertrain(IEventBus bus,ModContainer container){
  com.mikoalopex.createpowertrain.compatibility.RequiredPhysics.initialize();
- ShaftConnectors.init(); StarterRegistration.init(); BallCouplings.init(); FluidCouplings.init(); PhysicalHoses.init(); HoseWinches.init(); Rockers.init(); CopycatDoors.init();
+ Guideways.init(); ShaftConnectors.init(); StarterRegistration.init(); BallCouplings.init(); FluidCouplings.init(); PhysicalHoses.init(); HoseWinches.init(); Rockers.init(); CopycatDoors.init();
  BLOCKS.register(bus); ITEMS.register(bus); BLOCK_ENTITY_TYPES.register(bus); ENTITY_TYPES.register(bus); MENU_TYPES.register(bus); CREATIVE_MODE_TABS.register(bus); DATA_COMPONENTS.register(bus);
  bus.addListener(this::registerCapabilities);
  bus.addListener(this::commonSetup);
@@ -247,7 +249,7 @@ public static final DeferredHolder<EntityType<?>, EntityType<ContraptionControll
          new ItemDescription.Modifier(entry.get(), net.createmod.catnip.lang.FontHelper.Palette.STANDARD_CREATE));
      com.mikoalopex.createpowertrain.client.ControllerVisualRegistration.register(CONTROLLER_CONTRAPTION.get());
  });}
- @SubscribeEvent public static void models(ModelEvent.RegisterAdditional event){PartialModels.registerAdditional(event); ShaftConnectorRenderer.models(event);}
+ @SubscribeEvent public static void models(ModelEvent.RegisterAdditional event){PartialModels.registerAdditional(event); ShaftConnectorRenderer.models(event); GuidewayShaftRenderer.registerModels(event);}
  @SubscribeEvent public static void menus(RegisterMenuScreensEvent event){event.register(ROPE_MASTER_MENU.get(),RopeMasterScreen::new);event.register(BallCouplings.MENU.get(),BallCouplingScreen::new);event.register(FluidCouplings.MENU.get(),BallCouplingScreen::new);event.register(MULTIFUNCTION_CONFIGURATOR_MENU.get(),MultifunctionConfiguratorScreen::new);}
  @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers event){
  RopeLatchCompatibility.registerRenderer(event);SmartRopeCompatibility.registerRenderer(event);
@@ -258,6 +260,7 @@ public static final DeferredHolder<EntityType<?>, EntityType<ContraptionControll
  event.registerBlockEntityRenderer(HOSE_BRACKET_BE.get(),HoseBracketRenderer::new);
  event.registerBlockEntityRenderer(Rockers.BLOCK_ENTITY.get(),com.mikoalopex.createpowertrain.content.kinetics.rocker.RockerRenderer::new);
  event.registerBlockEntityRenderer(StarterRegistration.BLOCK_ENTITY.get(),StarterRenderer::new);
+ event.registerBlockEntityRenderer(Guideways.TRACK_ENTITY.get(),GuidewayShaftRenderer::new);
  event.registerBlockEntityRenderer(ShaftConnectors.BLOCK_ENTITY.get(),ShaftConnectorRenderer::new);
  event.registerBlockEntityRenderer(CONTROLLER_BE.get(),ContraptionControllerRenderer::new);
  event.registerEntityRenderer(CONTROLLER_CONTRAPTION.get(),com.mikoalopex.createpowertrain.client.ContraptionControllerEntityRenderer::new);

@@ -1,0 +1,3060 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "south",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_roll1"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_roll2"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_roll3"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "0",
+        "joins": "1",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "0",
+        "joins": "1",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right_roll1"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "0",
+        "joins": "1",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right_roll2"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "0",
+        "joins": "1",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right_roll3"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "0",
+        "joins": "2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "0",
+        "joins": "2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left_roll1"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "0",
+        "joins": "2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left_roll2"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "0",
+        "joins": "2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left_roll3"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "0",
+        "joins": "3",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "0",
+        "joins": "3",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both_roll1"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "0",
+        "joins": "3",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both_roll2"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "0",
+        "joins": "3",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both_roll3"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "1",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "1",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left_roll1"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "1",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left_roll2"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "1",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left_roll3"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right_roll1"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right_roll2"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right_roll3"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "3",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "3",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both_roll1"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "3",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both_roll2"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "3",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both_roll3"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined_roll1"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined_roll2"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined_roll3"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "slider": "2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "slider": "2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll1"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "slider": "2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll2"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "slider": "2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll3"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "south",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "0"
+          },
+          {
+            "facing": "south",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "0"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "south",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "1"
+          },
+          {
+            "facing": "south",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "1"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll1"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "south",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "2"
+          },
+          {
+            "facing": "south",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "2"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll2"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "south",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "3"
+          },
+          {
+            "facing": "south",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "3"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll3"
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_roll1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_roll2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_roll3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "0",
+        "joins": "1",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "0",
+        "joins": "1",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right_roll1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "0",
+        "joins": "1",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right_roll2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "0",
+        "joins": "1",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right_roll3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "0",
+        "joins": "2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "0",
+        "joins": "2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left_roll1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "0",
+        "joins": "2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left_roll2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "0",
+        "joins": "2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left_roll3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "0",
+        "joins": "3",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "0",
+        "joins": "3",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both_roll1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "0",
+        "joins": "3",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both_roll2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "0",
+        "joins": "3",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both_roll3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "1",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "1",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left_roll1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "1",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left_roll2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "1",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left_roll3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right_roll1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right_roll2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right_roll3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "3",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "3",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both_roll1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "3",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both_roll2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "3",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both_roll3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined_roll1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined_roll2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined_roll3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "slider": "2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "slider": "2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "slider": "2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "slider": "2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "west",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "0"
+          },
+          {
+            "facing": "west",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "0"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "west",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "1"
+          },
+          {
+            "facing": "west",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "1"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "west",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "2"
+          },
+          {
+            "facing": "west",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "2"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "west",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "3"
+          },
+          {
+            "facing": "west",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "3"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_roll1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_roll2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_roll3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "0",
+        "joins": "1",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "0",
+        "joins": "1",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right_roll1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "0",
+        "joins": "1",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right_roll2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "0",
+        "joins": "1",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right_roll3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "0",
+        "joins": "2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "0",
+        "joins": "2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left_roll1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "0",
+        "joins": "2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left_roll2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "0",
+        "joins": "2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left_roll3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "0",
+        "joins": "3",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "0",
+        "joins": "3",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both_roll1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "0",
+        "joins": "3",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both_roll2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "0",
+        "joins": "3",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both_roll3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "1",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "1",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left_roll1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "1",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left_roll2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "1",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left_roll3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right_roll1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right_roll2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right_roll3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "3",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "3",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both_roll1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "3",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both_roll2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "3",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both_roll3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined_roll1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined_roll2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined_roll3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "slider": "2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "slider": "2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "slider": "2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "slider": "2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "north",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "0"
+          },
+          {
+            "facing": "north",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "0"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "north",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "1"
+          },
+          {
+            "facing": "north",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "1"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "north",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "2"
+          },
+          {
+            "facing": "north",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "2"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "north",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "3"
+          },
+          {
+            "facing": "north",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "3"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_roll1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_roll2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_roll3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "0",
+        "joins": "1",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "0",
+        "joins": "1",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right_roll1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "0",
+        "joins": "1",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right_roll2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "0",
+        "joins": "1",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right_roll3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "0",
+        "joins": "2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "0",
+        "joins": "2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left_roll1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "0",
+        "joins": "2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left_roll2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "0",
+        "joins": "2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left_roll3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "0",
+        "joins": "3",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "0",
+        "joins": "3",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both_roll1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "0",
+        "joins": "3",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both_roll2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "0",
+        "joins": "3",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both_roll3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "1",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "1",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left_roll1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "1",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left_roll2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "1",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left_roll3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right_roll1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right_roll2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right_roll3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "3",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "3",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both_roll1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "3",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both_roll2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "3",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both_roll3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined_roll1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined_roll2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined_roll3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "slider": "2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "slider": "2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "slider": "2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "slider": "2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "east",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "0"
+          },
+          {
+            "facing": "east",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "0"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "east",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "1"
+          },
+          {
+            "facing": "east",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "1"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "east",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "2"
+          },
+          {
+            "facing": "east",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "2"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "east",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "3"
+          },
+          {
+            "facing": "east",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "3"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_roll1",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_roll2",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_roll3",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "0",
+        "joins": "1",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "0",
+        "joins": "1",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right_roll1",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "0",
+        "joins": "1",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right_roll2",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "0",
+        "joins": "1",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right_roll3",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "0",
+        "joins": "2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "0",
+        "joins": "2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left_roll1",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "0",
+        "joins": "2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left_roll2",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "0",
+        "joins": "2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left_roll3",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "0",
+        "joins": "3",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "0",
+        "joins": "3",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both_roll1",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "0",
+        "joins": "3",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both_roll2",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "0",
+        "joins": "3",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both_roll3",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "1",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "1",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left_roll1",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "1",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left_roll2",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "1",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left_roll3",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right_roll1",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right_roll2",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right_roll3",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "3",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "3",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both_roll1",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "3",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both_roll2",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "3",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both_roll3",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined_roll1",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined_roll2",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined_roll3",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "slider": "2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "slider": "2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll1",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "slider": "2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll2",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "slider": "2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll3",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "up",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "0"
+          },
+          {
+            "facing": "up",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "0"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "up",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "1"
+          },
+          {
+            "facing": "up",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "1"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll1",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "up",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "2"
+          },
+          {
+            "facing": "up",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "2"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll2",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "up",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "3"
+          },
+          {
+            "facing": "up",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "3"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll3",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_roll1",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_roll2",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "0",
+        "joins": "0",
+        "slider": "0|2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_roll3",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "0",
+        "joins": "1",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "0",
+        "joins": "1",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right_roll1",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "0",
+        "joins": "1",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right_roll2",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "0",
+        "joins": "1",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_right_roll3",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "0",
+        "joins": "2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "0",
+        "joins": "2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left_roll1",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "0",
+        "joins": "2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left_roll2",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "0",
+        "joins": "2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_left_roll3",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "0",
+        "joins": "3",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "0",
+        "joins": "3",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both_roll1",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "0",
+        "joins": "3",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both_roll2",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "0",
+        "joins": "3",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_join_both_roll3",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "1",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "1",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left_roll1",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "1",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left_roll2",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "1",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_left_roll3",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right_roll1",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right_roll2",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_right_roll3",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "3",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "3",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both_roll1",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "3",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both_roll2",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "3",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/way_both_roll3",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined_roll1",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined_roll2",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "caps": "0",
+        "joins": "0",
+        "slider": "1",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/combined_roll3",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "slider": "2",
+        "roll": "0"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "slider": "2",
+        "roll": "1"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll1",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "slider": "2",
+        "roll": "2"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll2",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "slider": "2",
+        "roll": "3"
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll3",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "down",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "0"
+          },
+          {
+            "facing": "down",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "0"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "down",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "1"
+          },
+          {
+            "facing": "down",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "1"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll1",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "down",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "2"
+          },
+          {
+            "facing": "down",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "2"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll2",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "down",
+            "slider": "1",
+            "caps": "1|2|3",
+            "roll": "3"
+          },
+          {
+            "facing": "down",
+            "slider": "1",
+            "caps": "0",
+            "joins": "1|2|3",
+            "roll": "3"
+          }
+        ]
+      },
+      "apply": {
+        "model": "createpowertrain:block/linear_guideway/slider_roll3",
+        "x": 270
+      }
+    }
+  ]
+}

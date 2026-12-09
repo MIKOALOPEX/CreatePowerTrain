@@ -20,6 +20,8 @@
     "createpowertrain:ball_coupling_top",
     "createpowertrain:contraption_controller",
     "createpowertrain:smart_rope_connector",
-    "createpowertrain:hose_bracket"
+    "createpowertrain:hose_bracket",
+    "createpowertrain:linear_guideway",
+    "createpowertrain:guideway_slider"
   ]
 }

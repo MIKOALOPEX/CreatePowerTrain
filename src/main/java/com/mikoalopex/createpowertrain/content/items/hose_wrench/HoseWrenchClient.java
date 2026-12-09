@@ -79,7 +79,7 @@ public final class HoseWrenchClient {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onMouseScroll(InputEvent.MouseScrollingEvent event) {
-        if (!HoseWrenchClientState.visible() || !Screen.hasAltDown()) {
+        if (!HoseWrenchClientState.visible() || !Screen.hasAltDown() || validHit(Minecraft.getInstance()) == null) {
             return;
         }
         double delta = event.getScrollDeltaY();

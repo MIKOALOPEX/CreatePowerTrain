@@ -3,6 +3,7 @@ package com.mikoalopex.createpowertrain.client;
 import com.mikoalopex.createpowertrain.content.items.hose_wrench.HoseWrenchRelocationClientState;
 import com.mikoalopex.createpowertrain.content.items.hose_wrench.HoseWrenchTargets;
 import com.simibubi.create.AllKeys;
+import com.mikoalopex.createpowertrain.content.kinetics.linear_guideway.GuidewayBlock;
 import com.simibubi.create.content.equipment.wrench.WrenchItem;
 
 import net.minecraft.client.Minecraft;
@@ -61,6 +62,7 @@ public final class HoseWrenchRadialGuard {
 
         // Same ownership predicate the hose wrench GUI uses: this mod's
         // namespace and the size-cycling port interface.
-        return HoseWrenchTargets.isHosePort(level.getBlockState(hit.getBlockPos()));
+        var state = level.getBlockState(hit.getBlockPos());
+        return HoseWrenchTargets.isHosePort(state) || state.getBlock() instanceof GuidewayBlock;
     }
 }

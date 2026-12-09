@@ -1,5 +1,6 @@
 package com.mikoalopex.createpowertrain.content.items.hose_wrench;
 
+import com.mikoalopex.createpowertrain.content.kinetics.linear_guideway.GuidewayWrenchClient;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.simibubi.create.foundation.gui.AllGuiTextures;
 import com.simibubi.create.foundation.gui.AllIcons;
@@ -62,7 +63,8 @@ public final class HoseWrenchOverlay implements LayeredDraw.Layer {
             drawRelocationCancel(graphics, minecraft);
             return;
         }
-        if (!HoseWrenchClientState.visible()) {
+        boolean guideway = GuidewayWrenchClient.toolbarVisible();
+        if (!guideway && !HoseWrenchClientState.visible()) {
             focusLift = 0.0f;
             return;
         }
@@ -87,7 +89,7 @@ public final class HoseWrenchOverlay implements LayeredDraw.Layer {
         graphics.pose().translate(0.0f, -focusLift, 0.0f);
         drawPanel(graphics, x, y, open, focused);
         drawHint(graphics, minecraft, y, alpha);
-        drawModes(graphics, minecraft, x, y, open, focused, alpha);
+        drawModes(graphics, minecraft, x, y, open, focused, alpha, guideway);
         graphics.pose().popPose();
         RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
         RenderSystem.disableBlend();
@@ -147,15 +149,16 @@ public final class HoseWrenchOverlay implements LayeredDraw.Layer {
     }
 
     private static void drawModes(GuiGraphics graphics, Minecraft minecraft, int x, int y, float open,
-            boolean focused, int alpha) {
+            boolean focused, int alpha, boolean guideway) {
         Font font = minecraft.font;
-        int selected = HoseWrenchClientState.mode().ordinal();
+        int selected = guideway ? GuidewayWrenchClient.selectedMode() : HoseWrenchClientState.mode().ordinal();
         HoseWrenchMode[] modes = HoseWrenchMode.values();
+        int count = modes.length;
         // The native panel keeps a 220 px minimum length even with three slots.
         // Centre the slot group inside it instead of leaving all the slack on
         // the right edge.
-        int contentStart = x + (WIDTH - modes.length * SLOT) / 2;
-        for (int index = 0; index < modes.length; index++) {
+        int contentStart = x + (WIDTH - count * SLOT) / 2;
+        for (int index = 0; index < count; index++) {
             int iconX = contentStart + 16 + index * SLOT;
             boolean isSelected = index == selected;
             float iconAlpha = (focused ? 1.0f : IDLE_ICON_ALPHA) * open;
@@ -164,17 +167,19 @@ public final class HoseWrenchOverlay implements LayeredDraw.Layer {
                 RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
                 graphics.drawCenteredString(
                     font,
-                    modes[index].displayName(),
+                    guideway ? Component.translatable(index == 0 ? "createpowertrain.guideway.empty_mode"
+                        : index == 1 ? "createpowertrain.guideway.slot_mode" : "createpowertrain.guideway.shaft_mode") : modes[index].displayName(),
                     iconX + 8,
                     y + 18,
                     withAlpha(TEXT, alpha));
             }
+            AllIcons modeIcon = guideway ? (index == 0 ? AllIcons.I_TOOL_MIRROR : index == 1 ? AllIcons.I_TOOL_MOVE_XZ : AllIcons.I_TOOL_ROTATE) : icon(index);
             int iconY = y + 11 - (isSelected ? 10 : 0);
             // Native tool menu draws a black offset copy, then the white icon.
             RenderSystem.setShaderColor(0.0f, 0.0f, 0.0f, iconAlpha);
-            icon(index).render(graphics, iconX, iconY + 1);
+            modeIcon.render(graphics, iconX, iconY + 1);
             RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, iconAlpha);
-            icon(index).render(graphics, iconX, iconY);
+            modeIcon.render(graphics, iconX, iconY);
         }
         RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
     }

@@ -378,5 +378,16 @@
   "block.createpowertrain.shaft_connector": "Shaft Connector",
   "block.createpowertrain.shaft_connector.tooltip.summary": "Place two endpoints to connect. Only the rear shaft connects to local kinetics. Use dried kelp for flexible bellows or a Create shaft for a straight rod; neither item is consumed. Sneak-use with an empty hand to disconnect; use the item on endpoints to reconnect.",
   "createpowertrain.shaft_connector.out_of_range": "Out of range",
-  "createpowertrain.shaft_connector.connect_failed": "Connection failed"
+  "createpowertrain.shaft_connector.connect_failed": "Connection failed",
+  "block.createpowertrain.linear_guideway": "Linear Guideway",
+  "block.createpowertrain.guideway_slider": "Guideway Slider",
+  "createpowertrain.guideway.empty_mode": "None",
+  "createpowertrain.guideway.slot_mode": "Guideway State",
+  "createpowertrain.guideway.shaft_mode": "Shaft State",
+  "createpowertrain.guideway.unloaded": "The rail continues into an unloaded chunk.",
+  "createpowertrain.guideway.needs_stop": "The powered guideway needs a closed end.",
+  "createpowertrain.guideway.missing_shafts": "You need %s more Gantry Shafts.",
+  "createpowertrain.guideway.unload_all": "Use Shift + Use in Shaft State to remove the entire shaft first.",
+  "createpowertrain.guideway.occupied": "A slider obstructs that part of the guideway.",
+  "createpowertrain.guideway.assemble_failed": "The slider could not be assembled."
 }

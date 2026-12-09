@@ -1,0 +1,19 @@
+{
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "createpowertrain:block/linear_guideway/bearing_base_iron"
+  },
+  "transform": {
+    "origin": "center",
+    "rotation": [
+      0,
+      0,
+      180
+    ]
+  },
+  "children": {
+    "part": {
+      "parent": "createpowertrain:block/linear_guideway/way_join_both"
+    }
+  }
+}

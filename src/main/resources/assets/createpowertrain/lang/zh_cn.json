@@ -378,5 +378,16 @@
   "block.createpowertrain.shaft_connector": "传动轴",
   "block.createpowertrain.shaft_connector.tooltip.summary": "放置两个端口进行配对，仅背面的半轴接入应力网络。使用干海带切为波纹管、Create传动杆切回直连杆，均不消耗物品。潜行空手使用可断开，手持传动轴依次使用端口可重新连接。",
   "createpowertrain.shaft_connector.out_of_range": "距离过远",
-  "createpowertrain.shaft_connector.connect_failed": "连接失败"
+  "createpowertrain.shaft_connector.connect_failed": "连接失败",
+  "block.createpowertrain.linear_guideway": "导轨滑槽",
+  "block.createpowertrain.guideway_slider": "导轨滑块",
+  "createpowertrain.guideway.empty_mode": "空",
+  "createpowertrain.guideway.slot_mode": "滑槽状态",
+  "createpowertrain.guideway.shaft_mode": "转轴状态",
+  "createpowertrain.guideway.unloaded": "轨道延伸到了未加载的区块。",
+  "createpowertrain.guideway.needs_stop": "带转轴的导轨至少需要一个封闭端。",
+  "createpowertrain.guideway.missing_shafts": "起重机杆不足，还缺 %s 根。",
+  "createpowertrain.guideway.unload_all": "请在转轴状态下按 Shift＋使用，先卸下整段转轴。",
+  "createpowertrain.guideway.occupied": "滑块挡住了这部分导轨。",
+  "createpowertrain.guideway.assemble_failed": "无法组装滑块。"
 }

@@ -1,5 +1,6 @@
 package com.mikoalopex.createpowertrain.content.items.hose_wrench;
 
+import com.mikoalopex.createpowertrain.content.kinetics.linear_guideway.GuidewayWrenchClient;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.phys.BlockHitResult;
@@ -32,7 +33,7 @@ public final class HoseWrenchClientState {
     }
 
     public static void tickVisual() {
-        float target = visible ? 1.0f : 0.0f;
+        float target = visible || GuidewayWrenchClient.toolbarVisible() ? 1.0f : 0.0f;
         openness += (target - openness) * 0.35f;
         if (openness < 0.01f) {
             openness = 0.0f;
