@@ -148,6 +148,7 @@ def regressionChecks = [
     checkHoseRelocationPlacement: 'com.mikoalopex.createpowertrain.content.items.hose_wrench.HoseRelocationPlacementTest',
     checkRockerMotion: 'com.mikoalopex.createpowertrain.content.kinetics.rocker.RockerMotionTest',
     checkRopeSliding: 'com.mikoalopex.createpowertrain.content.blocks.rope_latch.RopeSlideStateTest',
+    checkPowertrainJoints: 'com.mikoalopex.createpowertrain.integration.clevis.PowertrainJointsTest',
     checkCouplingSavedData: 'com.mikoalopex.createpowertrain.content.kinetics.coupling.CouplingSavedDataTest',
     checkCouplingBlueprint: 'com.mikoalopex.createpowertrain.integration.sableschematic.BallCouplingBlueprintMapperTest',
     checkCopycatDoors: 'com.mikoalopex.createpowertrain.content.blocks.copycat_door.DoorGeometryTest',
@@ -173,8 +174,10 @@ regressionChecks.each { taskName, entryPoint ->
         javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
     }
 }
-tasks.named('checkHoseWinchIntegration') {
-    classpath = sourceSets.test.runtimeClasspath + sourceSets.main.compileClasspath
+['checkHoseWinchIntegration', 'checkPowertrainJoints'].each { taskName ->
+    tasks.named(taskName) {
+        classpath = sourceSets.test.runtimeClasspath + sourceSets.main.compileClasspath
+    }
 }
 tasks.named('check') { dependsOn regressionChecks.keySet() }
 
@@ -212,6 +215,9 @@ dependencies {
 
     compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
     runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
+    def clevis = files("libs/sableclevislib-0.0.3-beta.jar")
+    compileOnly clevis
+    testImplementation clevis
     compileOnly files("libs/jade-15.10.5.jar")
 
     compileOnly("cc.tweaked:cc-tweaked-${minecraft_version}-forge-api:1.118.0") { transitive = false }

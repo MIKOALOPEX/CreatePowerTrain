@@ -12,7 +12,7 @@ public final class RequiredPhysics {
         if (initialized) return;
         try {
             if (!SableStructureCompat.available()) throw new IllegalStateException("Sable spatial API unavailable");
-            if (!CouplingPhysics.available()) throw new IllegalStateException("Synaxis constraint API unavailable");
+            CouplingPhysics.validateApi();
             if (!CouplingAlignment.available()) throw new IllegalStateException("Sable alignment API unavailable");
             SimulatedPhysicalHoseBlockEntity.probe();
             ClassLoader loader = RequiredPhysics.class.getClassLoader();
@@ -33,7 +33,7 @@ public final class RequiredPhysics {
             com.mikoalopex.createpowertrain.content.blocks.rope_connector_master.RopeMasterCompatibility.validateNativeAdapter();
             initialized = true;
         } catch (ReflectiveOperationException | LinkageError | RuntimeException error) {
-            throw new IllegalStateException("Create: Powertrain requires a compatible complete Sable/Simulated/Synaxis physics installation", error);
+            throw new IllegalStateException("Create: Powertrain requires a compatible Sable, SableClevisLib, Simulated and Synaxis versions", error);
         }
     }
     public static boolean ready() { initialize(); return initialized; }

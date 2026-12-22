@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "DEF",
+    " H "
+  ],
+  "key": {
+    "B": {
+      "item": "simulated:swivel_bearing"
+    },
+    "D": {
+      "item": "create:andesite_alloy"
+    },
+    "E": {
+      "item": "create:gantry_carriage"
+    },
+    "F": {
+      "item": "create:andesite_alloy"
+    },
+    "H": {
+      "item": "create:industrial_iron_block"
+    }
+  },
+  "result": {
+    "id": "createpowertrain:linear_guideway",
+    "count": 1
+  }
+}

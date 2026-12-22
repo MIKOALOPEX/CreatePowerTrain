@@ -8,11 +8,10 @@ import java.util.UUID;
 import com.mikoalopex.createpowertrain.api.coupling.StressCouplingApi;
 import com.mikoalopex.createpowertrain.api.coupling.StressCouplingEndpoint;
 import com.mikoalopex.createpowertrain.integration.sable.SableStructureCompat;
-import com.mikoalopex.createpowertrain.integration.synaxis.CouplingPhysics;
 import com.mikoalopex.createpowertrain.integration.synaxis.CouplingAlignment;
+import com.mikoalopex.createpowertrain.integration.synaxis.CouplingPhysics;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -116,7 +115,6 @@ public class BallCouplingBlockEntity extends KineticBlockEntity implements MenuP
     }
 
     private Object createConstraint(BallCouplingBlockEntity other, UUID id) {
-        
         if (CouplingSavedData.get(level.getServer()).removalPending(worldLevel().dimension(), id)) return null;
         return CouplingPhysics.update(constraint != null ? constraint : savedReference, new CouplingPhysics.Request(
             CouplingSavedData.FEATURE, id,
@@ -124,7 +122,6 @@ public class BallCouplingBlockEntity extends KineticBlockEntity implements MenuP
     }
 
     public int status() {
-        
         if (active())
             return 1;
         if (partner != null)
@@ -138,7 +135,6 @@ public class BallCouplingBlockEntity extends KineticBlockEntity implements MenuP
     }
 
     public void requestConnectionSearch() {
-        
         if (level == null || level.isClientSide || partner != null)
             return;
         updateSignal();
@@ -217,7 +213,7 @@ public class BallCouplingBlockEntity extends KineticBlockEntity implements MenuP
         if (level == null || level.isClientSide)
             return;
 
-        
+
         BallCouplingBlockEntity existing = BallCouplingIndex.of(worldLevel()).find(endpoint);
         if (existing != null && existing != this && !existing.isRemoved()) {
             endpoint = UUID.randomUUID();
@@ -245,7 +241,7 @@ public class BallCouplingBlockEntity extends KineticBlockEntity implements MenuP
     public void updateSignal() {
         if (level == null || level.isClientSide)
             return;
-        
+
 
         if (restoringPair) return;
         boolean next = level.hasNeighborSignal(worldPosition);
@@ -304,7 +300,7 @@ public class BallCouplingBlockEntity extends KineticBlockEntity implements MenuP
         super.tick();
         if (level == null || level.isClientSide)
             return;
-        
+
 
         BallCouplingIndex.of(worldLevel()).update(this);
         if (pair != null && CouplingSavedData.get(level.getServer()).consume(pair)) {
@@ -338,12 +334,11 @@ public class BallCouplingBlockEntity extends KineticBlockEntity implements MenuP
     /** Reconciles saved pairing before neighbor notifications can discard its constraint identity. */
     private boolean recoverConnection() {
         if (!recoveryCleaned) {
-            releaseConstraint();
             CouplingKinetics.disconnect(this);
             setActive(false);
             recoveryCleaned = true;
         }
-        if (++recoveryTicks > RECOVERY_TIMEOUT_TICKS) {
+        if (!connectionEstablished && ++recoveryTicks > RECOVERY_TIMEOUT_TICKS) {
             disconnect();
             return false;
         }
@@ -355,6 +350,8 @@ public class BallCouplingBlockEntity extends KineticBlockEntity implements MenuP
             disconnect();
             return false;
         }
+        if (connectionEstablished && other.connectionEstablished)
+            CouplingSavedData.get(level.getServer()).resumePair(worldLevel().dimension(), pair);
         // Read both inputs together; the other endpoint may not have received its first tick yet.
         powered = level.hasNeighborSignal(worldPosition);
         other.powered = other.level.hasNeighborSignal(other.worldPosition);
@@ -388,7 +385,7 @@ public class BallCouplingBlockEntity extends KineticBlockEntity implements MenuP
             if (alignment != null) { cancelAlignment(); return; }
             setActive(false);
             CouplingKinetics.disconnect(this);
-            if (constraint != null) releaseConstraint();
+            if (!connectionEstablished && constraint != null) releaseConstraint();
             return;
         }
         if (!powered || (!other.powered && (interfaceMode == CouplingInterfaceMode.FREE || !connectionEstablished))
@@ -426,7 +423,7 @@ public class BallCouplingBlockEntity extends KineticBlockEntity implements MenuP
             CouplingKinetics.connect(this, other);
         } else {
             CouplingKinetics.disconnect(this);
-            if (++pendingTicks > 200)
+            if (!connectionEstablished && ++pendingTicks > 200)
                 disconnect();
         }
     }
@@ -438,7 +435,7 @@ public class BallCouplingBlockEntity extends KineticBlockEntity implements MenuP
     }
 
     private void searchForPartner() {
-        if (!powered || !searching || !CouplingPhysics.available()
+        if (!powered || !searching
                 || guiPairCooldownUntil > level.getGameTime() || alignmentRetryUntil > level.getGameTime())
             return;
 
@@ -511,7 +508,7 @@ public class BallCouplingBlockEntity extends KineticBlockEntity implements MenuP
     public void disconnect() {
         if (level == null || level.isClientSide)
             return;
-        
+
 
         BallCouplingBlockEntity other = partner();
         if (other != null && interfaceMode.accepts(other.interfaceMode) && !ownsConnection(other)
@@ -571,7 +568,6 @@ public class BallCouplingBlockEntity extends KineticBlockEntity implements MenuP
     }
 
     public void cycleLength(Player player) {
-        
         if (partner != null) {
             if (player != null)
                 player.displayClientMessage(Component.translatable("ball_coupling.connected_length"), true);
@@ -585,7 +581,6 @@ public class BallCouplingBlockEntity extends KineticBlockEntity implements MenuP
     }
 
     public void applySettings(int value, int role, int lower, int upper, boolean flip) {
-        
         if (level == null || level.isClientSide) return;
         if (value < 0 || value > 2 || role < 0 || role > 2 || lower < -180 || upper > 180 || lower > upper)
             return;
@@ -644,12 +639,10 @@ public class BallCouplingBlockEntity extends KineticBlockEntity implements MenuP
         if (level != null && !level.isClientSide) {
             if (alignment != null) disconnect();
             CouplingKinetics.disconnect(this);
-            releaseConstraint();
+            // Chunk unload keeps the persistent joint. Block removal calls disconnect().
+            if (!connectionEstablished) releaseConstraint();
             BallCouplingBlockEntity other = partner();
-            if (other != null) {
-                other.releaseConstraint();
-                other.setActive(false);
-            }
+            if (other != null) other.setActive(false);
             BallCouplingIndex.of(worldLevel()).remove(this);
         }
         super.invalidate();
@@ -701,7 +694,6 @@ public class BallCouplingBlockEntity extends KineticBlockEntity implements MenuP
 
     @Override
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean packet) {
-        
         super.read(tag, registries, packet);
         if (tag.hasUUID("CouplingEndpoint"))
             endpoint = tag.getUUID("CouplingEndpoint");
@@ -754,5 +746,5 @@ public class BallCouplingBlockEntity extends KineticBlockEntity implements MenuP
         return new BallCouplingMenu(id, inventory, this);
     }
 
-    
+
 }

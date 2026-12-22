@@ -4,52 +4,48 @@ import static com.mikoalopex.createpowertrain.content.kinetics.linear_guideway.G
 
 import java.util.ArrayDeque;
 import java.util.HashMap;
-import java.util.Map;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-import com.mikoalopex.createpowertrain.CreatePowertrain;
+import com.mikoalopex.createpowertrain.integration.clevis.PowertrainJoints;
 import com.mikoalopex.createpowertrain.integration.sable.SableStructureCallbacks;
+import com.mikoalopex.sableclevislib.api.Joint;
+import com.mikoalopex.sableclevislib.api.JointRef;
+import com.mikoalopex.sableclevislib.api.Joints;
+import com.mikoalopex.sableclevislib.api.motion.AxisFrame;
+import com.mikoalopex.sableclevislib.core.ConstraintSet.Phase;
+import com.simibubi.create.AllBlocks;
 import com.simibubi.create.api.contraption.BlockMovementChecks;
+import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.contraptions.glue.SuperGlueEntity;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
-import com.simibubi.create.AllBlocks;
-import com.simibubi.create.api.stress.BlockStressValues;
 import com.verr1.synaxis.foundation.physics.BodyId;
-import dev.ryanhcode.sable.Sable;
-import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
-import net.minecraft.world.phys.Vec3;
 import com.verr1.synaxis.foundation.physics.SynaxisPhysics;
-import com.verr1.synaxis.foundation.physics.assembly.AssemblyRequest;
 import com.verr1.synaxis.foundation.physics.assembly.AssemblyGatherOptions;
-import com.verr1.synaxis.foundation.physics.constraint.ConstraintAxis;
-import com.verr1.synaxis.foundation.physics.constraint.ConstraintConfiguration;
-import com.verr1.synaxis.foundation.physics.constraint.ConstraintKey;
-import com.verr1.synaxis.foundation.physics.constraint.command.ClearDesiredConstraintCommand;
-import com.verr1.synaxis.foundation.physics.constraint.command.GenericMotorCommand;
-import com.verr1.synaxis.foundation.physics.constraint.owner.SystemConstraintOwner;
-import com.verr1.synaxis.foundation.physics.constraint.spec.FixedConstraintSpec;
-import com.verr1.synaxis.foundation.physics.constraint.spec.GenericConstraintSpecs;
-import com.verr1.synaxis.foundation.physics.constraint.spec.ConstraintSpec;
+import com.verr1.synaxis.foundation.physics.assembly.AssemblyRequest;
+import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.api.block.BlockEntitySubLevelActor;
 import dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle;
+import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import dev.ryanhcode.sable.sublevel.SubLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.SectionPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.joml.Quaterniond;
 import org.joml.Vector3d;
-import net.minecraft.core.SectionPos;
-import net.minecraft.world.phys.AABB;
 
 public final class GuidewaySliderEntity extends KineticBlockEntity implements BlockEntitySubLevelActor {
     private UUID identity = UUID.randomUUID();
@@ -66,12 +62,12 @@ public final class GuidewaySliderEntity extends KineticBlockEntity implements Bl
     private boolean closedLow, closedHigh;
     private double lowEdge, highEdge;
     private GuidewayBlockEntity railEntity;
-    private ConstraintSpec appliedSpec;
-    private ConstraintConfiguration appliedConfig;
+    private JointRef binding;
+    private BodyId appliedParent, appliedSlider;
+    private boolean appliedFixed, appliedMotor;
     private BodyId drivenBody;
     private long brakeUntil;
     private double brakePosition;
-    private ConstraintKey constraintKey;
     private BlockPos appliedReference;
     private Direction appliedDirection;
     private double appliedMin, appliedMax, appliedLock;
@@ -204,7 +200,7 @@ public final class GuidewaySliderEntity extends KineticBlockEntity implements Bl
         if (!parent.isGround()) {
             var container = SubLevelContainer.getContainer(server);
             var hostBody = container == null ? null : container.getSubLevel(host);
-            if (hostBody == null) { suspendDrive(server); return; }
+            if (hostBody == null) { suspendDrive(); return; }
             local = hostBody.logicalPose().transformPositionInverse(local);
         }
         offset = (local.get(direction.getAxis()) - reference.get(direction.getAxis()) - .5)
@@ -212,11 +208,11 @@ public final class GuidewaySliderEntity extends KineticBlockEntity implements Bl
         if (!Double.isFinite(offset)) { detach(server); return; }
 
         BlockPos cell = reference.relative(direction, Mth.floor(offset + .5));
-        if (!GuidewayTopology.loaded(server, cell)) { suspendDrive(server); return; }
+        if (!GuidewayTopology.loaded(server, cell)) { suspendDrive(); return; }
         long topologyRevision = GuidewayTopology.revision(server);
         GuidewayTopology.Segment previous = section;
         if (previous == null || revision != topologyRevision) {
-            if (rail != null && !GuidewayTopology.loaded(server, rail)) { suspendDrive(server); return; }
+            if (rail != null && !GuidewayTopology.loaded(server, rail)) { suspendDrive(); return; }
             if (validRail(server, cell, parent) && (previous == null || previous.contains(cell))) {
                 section = GuidewayTopology.segment(server, cell, server.getBlockState(cell));
             } else if (rail != null && validRail(server, rail, parent)) {
@@ -257,7 +253,7 @@ public final class GuidewaySliderEntity extends KineticBlockEntity implements Bl
                 setChanged();
             }
         }
-        if (!section.complete()) { revision = Long.MIN_VALUE; suspendDrive(server); return; }
+        if (!section.complete()) { revision = Long.MIN_VALUE; suspendDrive(); return; }
         BlockState state = railEntity == null ? server.getBlockState(cell) : railEntity.getBlockState();
         double half = GuidewayShapes.HALF_SLIDER;
         double min = lowEdge + (closedLow ? half + GuidewayShapes.STOP_DEPTH : -half - 1);
@@ -274,8 +270,6 @@ public final class GuidewaySliderEntity extends KineticBlockEntity implements Bl
         if (nextStop < stops.length) max = Math.min(max, stops[nextStop] - 2 * half);
         if (min > max || offset < min - .125 || offset > max + .125) { detach(server); return; }
 
-        ConstraintKey key = key(server);
-        var constraints = SynaxisPhysics.constraints();
         boolean powered = !locked && state.getValue(SHAFT);
         double speed = 0;
         if (powered) {
@@ -293,36 +287,42 @@ public final class GuidewaySliderEntity extends KineticBlockEntity implements Bl
         boolean fixed = locked || automaticLock;
         double lockAt = fixed ? Mth.clamp(locked ? lockedOffset : automaticLockOffset, min, max) : 0;
         boolean limitsChanged = appliedMin != min || appliedMax != max;
-        boolean rebuild = appliedSpec == null || !parent.equals(appliedSpec.bodyA()) || !self.equals(appliedSpec.bodyB())
+        boolean motor = powered && !fixed;
+        boolean rebuild = binding == null || binding.phase() == Phase.REMOVED
+            || !parent.equals(appliedParent) || !self.equals(appliedSlider)
             || !reference.equals(appliedReference) || appliedDirection != direction
-            || fixed != (appliedSpec instanceof FixedConstraintSpec) || lockAt != appliedLock
-            || (!powered && drivenBody != null);
+            || fixed != appliedFixed || lockAt != appliedLock || motor != appliedMotor;
         if (rebuild || limitsChanged) {
-            var configuration = ConstraintConfiguration.builder().contactsEnabled(false);
-            if (!fixed) configuration.genericLimit(ConstraintAxis.LINEAR_X, min, max);
-            appliedConfig = configuration.build();
+            if (rebuild) resetDrive();
+            Vector3d anchor = center(reference), axis = axis(direction);
+            Quaterniond frame = new Quaterniond();
+            if (fixed) anchor.fma(lockAt, axis);
+            else frame.rotationTo(new Vector3d(1, 0, 0), axis);
+            var first = PowertrainJoints.anchor(server, parent, anchor, frame);
+            var second = PowertrainJoints.anchor(server, self, center(worldPosition), frame);
+            Joint joint = fixed ? Joints.fixed(first, second)
+                : Joints.open(first, second, Joint.Axis.TX).withMovementFrame(AxisFrame.ANCHOR)
+                    .withRotationFrame(AxisFrame.ANCHOR).limit(Joint.Axis.TX, min, max);
+            // Persist a neutral drive. Only live motor commands carry a moving target.
+            if (motor) joint = joint.drive(Joint.Axis.TX, new Joint.Drive(Mth.clamp(0d, min, max), 0, 0, 0));
+            binding = PowertrainJoints.bind(server, PowertrainJoints.GUIDE, identity, joint.contacts(false));
+            if (binding == null) return;
+            appliedParent = parent;
+            appliedSlider = self;
+            appliedMotor = motor;
+            appliedFixed = fixed;
             appliedMin = min;
             appliedMax = max;
-            if (rebuild) {
-                resetDrive();
-                Vector3d anchor = center(reference), part = center(worldPosition), axis = axis(direction);
-                if (fixed) {
-                    appliedSpec = new FixedConstraintSpec(parent, self, anchor.fma(lockAt, axis), part, new Quaterniond());
-                } else {
-                    Quaterniond frame = new Quaterniond().rotationTo(new Vector3d(1, 0, 0), axis);
-                    appliedSpec = GenericConstraintSpecs.singleLinearX(parent, self, anchor, part, frame, frame);
-                }
-                appliedReference = reference;
-                appliedDirection = direction;
-                appliedLock = lockAt;
-                constraints.command(key, new ClearDesiredConstraintCommand());
-                constraints.replace(key, appliedSpec, appliedConfig);
-            } else {
-                constraints.configure(key, appliedConfig);
-            }
+            appliedReference = reference;
+            appliedDirection = direction;
+            appliedLock = lockAt;
+            lastTarget = Double.NaN;
             SynaxisPhysics.runtime().wakeUp(self);
         }
-        if (!powered || fixed) return;
+        if (!motor || binding.phase() != Phase.ACTIVE) {
+            lastTarget = Double.NaN;
+            return;
+        }
         long tick = server.getGameTime();
         if (drivenBody == null) {
             brakeUntil = tick + 4;
@@ -367,16 +367,25 @@ public final class GuidewaySliderEntity extends KineticBlockEntity implements Bl
         target = Mth.clamp(target, min, max);
         double mass = Math.max(1, body.getMassTracker().getMass());
         if (!changed && mass == lastMass && Math.abs(target - lastTarget) < 1e-7) return;
-        var result = constraints.command(key, new GenericMotorCommand(ConstraintAxis.LINEAR_X,
-            target, 1200 * mass, 50 * mass, true, 120 * mass));
-        switch (result) {
-            case APPLIED, QUEUED, STORED_DESIRED -> {
-                if (changed || retrying || tick == brakeUntil || Double.isNaN(lastTarget))
-                    SynaxisPhysics.runtime().wakeUp(self);
-                lastTarget = target;
-                lastMass = mass;
-            }
-            default -> lastTarget = Double.NaN;
+        if (!setMotor(new Joint.Drive(target, 1200 * mass, 50 * mass, 120 * mass))) {
+            lastTarget = Double.NaN;
+            return;
+        }
+        if (changed || retrying || tick == brakeUntil || Double.isNaN(lastTarget))
+            SynaxisPhysics.runtime().wakeUp(self);
+        lastTarget = target;
+        lastMass = mass;
+    }
+
+    private boolean setMotor(Joint.Drive drive) {
+        if (binding == null || binding.phase() != Phase.ACTIVE || !appliedMotor) return false;
+        try {
+            if (drive == null) binding.clearRuntimeMotor(Joint.Axis.TX);
+            else binding.runtimeMotor(Joint.Axis.TX, drive);
+            return true;
+        } catch (IllegalStateException invalidated) {
+            // A body can unload before the end-of-tick phase change.
+            return false;
         }
     }
 
@@ -399,13 +408,10 @@ public final class GuidewaySliderEntity extends KineticBlockEntity implements Bl
         return obstacleSlots;
     }
 
-    private void suspendDrive(ServerLevel level) {
+    private void suspendDrive() {
         if (drivenBody == null) return;
+        setMotor(null);
         resetDrive();
-        var access = SynaxisPhysics.constraints();
-        ConstraintKey key = key(level);
-        access.command(key, new ClearDesiredConstraintCommand());
-        if (appliedSpec != null) access.replace(key, appliedSpec, appliedConfig);
     }
 
     private void resetDrive() {
@@ -417,18 +423,12 @@ public final class GuidewaySliderEntity extends KineticBlockEntity implements Bl
 
     private void detach(ServerLevel level) {
         resetDrive();
-        SynaxisPhysics.constraints().remove(key(level));
+        PowertrainJoints.remove(level, PowertrainJoints.GUIDE, identity);
+        binding = null;
         GuidewayTopology.forget(level, this);
         reference = rail = null;
         section = null;
         setChanged();
-    }
-
-    private ConstraintKey key(ServerLevel level) {
-        if (constraintKey == null)
-            constraintKey = new ConstraintKey(new SystemConstraintOwner(level.dimension(), CreatePowertrain.path("guideway"),
-                CreatePowertrain.path(identity.toString())), CreatePowertrain.path("linear"));
-        return constraintKey;
     }
 
     private static Vector3d center(BlockPos pos) { return new Vector3d(pos.getX() + .5, pos.getY() + .5, pos.getZ() + .5); }
@@ -436,7 +436,8 @@ public final class GuidewaySliderEntity extends KineticBlockEntity implements Bl
 
     @Override
     public void invalidate() {
-        resetDrive();
+        suspendDrive();
+        binding = null;
         if (level instanceof ServerLevel server) GuidewayTopology.forget(server, this);
         super.invalidate();
     }

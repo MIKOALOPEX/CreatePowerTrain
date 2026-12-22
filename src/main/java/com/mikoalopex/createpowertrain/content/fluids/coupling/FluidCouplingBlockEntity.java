@@ -2,7 +2,6 @@ package com.mikoalopex.createpowertrain.content.fluids.coupling;
 
 import java.util.Objects;
 import java.util.UUID;
-import com.mikoalopex.createpowertrain.CreatePowertrain;
 
 import com.mikoalopex.createpowertrain.content.blocks.fire_hose.FireHoseBlockEntity;
 import com.mikoalopex.createpowertrain.content.kinetics.coupling.BallCouplingMenu;
@@ -35,8 +34,8 @@ public class FluidCouplingBlockEntity extends FireHoseBlockEntity implements Men
     private UUID pitchTarget;
     private Object constraint, reference;
     private CouplingAlignment.Session alignment;
-    private boolean powered, connected, established, restoring, cleaned;
-    private int pendingTicks, recoveryTicks, searchTicks, nextSearch;
+    private boolean powered, connected, established, restoring;
+    private int pendingTicks, searchTicks, nextSearch;
     private long cooldownUntil;
     private float yaw, previousYaw;
     private float pitch, previousPitch, flow, gearPhase, previousGearPhase;
@@ -123,11 +122,7 @@ public class FluidCouplingBlockEntity extends FireHoseBlockEntity implements Men
             searchTicks = nextSearch = 0; cooldownUntil = 0;
             FluidCouplingIndex.of(worldLevel()).wake(this);
         }
-        if (changed && settings.type().hose()) {
-            notifyUpdate();
-            CreatePowertrain.LOGGER.info("[FLUID-HOSE] endpoint={} type={} powered={} deployment={} connected={}",
-                endpoint, settings.type(), powered, deployment, connected);
-        }
+        if (changed && settings.type().hose()) notifyUpdate();
         if (!powered && partner != null && !(established && settings.type().activation() == FluidCouplingInterface.Activation.PASSIVE)) disconnect();
     }
 
@@ -156,16 +151,15 @@ public class FluidCouplingBlockEntity extends FireHoseBlockEntity implements Men
     }
 
     private void tickPairing() {
-        
         FluidCouplingIndex.of(worldLevel()).update(this);
         if (pair != null && saved().consume(pair)) { disconnect(); return; }
         if (restoring) {
-            if (!cleaned) { releaseConstraint(); connected = false; cleaned = true; }
+            connected = false;
             if (!established) { disconnect(); return; }
             var other = partner();
-            if (++recoveryTicks > 200) { disconnect(); return; }
             if (other == null || !signalLoaded() || !other.signalLoaded()) return;
             if (!reciprocal(other)) { disconnect(); return; }
+            if (other.established) saved().resumePair(worldLevel().dimension(), pair);
             restoring = other.restoring = false;
             updateSignal(); other.updateSignal();
         }
@@ -174,8 +168,12 @@ public class FluidCouplingBlockEntity extends FireHoseBlockEntity implements Men
         updatePitch(other != null ? other : findPitchTarget());
         if (partner != null) {
             if (other == null) {
-                if (connected) { connected = false; releaseConstraint(); networkChanged(); }
-                if (++pendingTicks > 200) disconnect();
+                if (connected) {
+                    connected = false;
+                    if (!established) releaseConstraint();
+                    networkChanged();
+                }
+                if (!established && ++pendingTicks > 200) disconnect();
                 return;
             }
             if (!reciprocal(other)) { disconnect(); return; }
@@ -239,14 +237,11 @@ public class FluidCouplingBlockEntity extends FireHoseBlockEntity implements Men
         boolean ready = CouplingPhysics.active(constraint);
         if (ready != connected || ready != other.connected) {
             connected = other.connected = ready;
-            if (settings.type().hose()) CreatePowertrain.LOGGER.info(
-                "[FLUID-HOSE] pair={} connected={} mode={} deployment={} anchorDistance={}",
-                pair, ready, settings.constraint().mode(), deployment, worldAnchor().distanceTo(other.worldAnchor()));
             isController = true; other.isController = false;
             networkChanged(); other.networkChanged();
         }
         if (ready) { pendingTicks = 0; established = other.established = true; }
-        else if (++pendingTicks > 200) disconnect();
+        else if (!established && ++pendingTicks > 200) disconnect();
     }
 
     private FluidCouplingBlockEntity findPitchTarget() {
@@ -296,8 +291,6 @@ public class FluidCouplingBlockEntity extends FireHoseBlockEntity implements Men
 
     public void disconnect() {
         if (level == null || level.isClientSide) return;
-        if (pair != null && settings.type().hose()) CreatePowertrain.LOGGER.info(
-            "[FLUID-HOSE] pair={} endpoint={} disconnect powered={} deployment={}", pair, endpoint, powered, deployment);
         pitchTarget = null;
         var other = partner();
         releaseConstraint();
@@ -375,8 +368,10 @@ public class FluidCouplingBlockEntity extends FireHoseBlockEntity implements Men
     @Override public void invalidate() {
         if (level != null && !level.isClientSide) {
             if (alignment != null) disconnect();
-            releaseConstraint(); connected = false;
-            var other = partner(); if (other != null) { other.releaseConstraint(); other.connected = false; other.networkChanged(); }
+            if (!established) releaseConstraint();
+            connected = false;
+            var other = partner();
+            if (other != null) { other.connected = false; other.networkChanged(); }
             FluidCouplingIndex.of(worldLevel()).remove(this);
         }
         super.invalidate();
@@ -427,7 +422,7 @@ public class FluidCouplingBlockEntity extends FireHoseBlockEntity implements Men
         deployment = previousDeployment = HoseDeployment.clamp(tag.getFloat("HoseDeployment"));
         if (!packet) {
             reference = pair == null ? null : CouplingPhysics.restoreReference(tag.getCompound("CouplingReference"));
-            restoring = pair != null; cleaned = false; recoveryTicks = 0;
+            restoring = pair != null;
         }
         renderPartnerAnchor = renderPartnerNormal = null; renderPartnerBody = null;
         if (packet && tag.contains("FluidRenderLink")) {

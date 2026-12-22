@@ -82,6 +82,11 @@ public final class CouplingSavedData extends SavedData {
         }
     }
 
+    /** Older versions queued removals on chunk unload, even for intact pairs. */
+    public void resumePair(ResourceKey<Level> dimension, UUID pair) {
+        if (!disconnected.contains(pair) && removals.remove(new Removal(dimension, pair))) setDirty();
+    }
+
     public boolean removalPending(ResourceKey<Level> dimension, UUID pair) {
         return removals.contains(new Removal(dimension, pair));
     }

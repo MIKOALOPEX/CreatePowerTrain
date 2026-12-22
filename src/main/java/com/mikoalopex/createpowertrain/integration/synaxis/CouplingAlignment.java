@@ -8,9 +8,19 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 
 import com.mikoalopex.createpowertrain.content.kinetics.coupling.StressCouplingCompatibility;
+import com.mikoalopex.sableclevislib.api.Clevis;
+import com.mikoalopex.sableclevislib.api.ConnectionGraph;
+import com.mikoalopex.sableclevislib.api.JointRef;
+import com.mikoalopex.sableclevislib.core.ConstraintSet.Phase;
 import com.mojang.logging.LogUtils;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import org.joml.Matrix3dc;
 import org.joml.Quaterniond;
 import org.joml.Quaterniondc;
@@ -179,12 +189,11 @@ public final class CouplingAlignment {
         return length < 1e-9 ? axis.zero() : axis.mul(2 * Math.atan2(length, q.w) / length);
     }
 
-    /** Reflective boundary keeps optional Synaxis classes out of common class loading. */
     private static final class Api {
         private static final String ROOT = "com.verr1.synaxis.foundation.physics.";
         final Constructor<?> bodyId;
         final Class<?> control;
-        final Method body, ground, runtime, submitControl, removeControl, wake;
+        final Method body, bodyUuid, ground, runtime, submitControl, removeControl, wake;
         final Method graph, edgesOf, edgeA, edgeB, edgeKey, edgeKind, edgeActive;
         final Method self, lookup, forces, timeStep, force, torque;
         final Method orientation, modelToWorld, velocity, omega, center, mass, inertia;
@@ -195,6 +204,7 @@ public final class CouplingAlignment {
             bodyId = id.getConstructor(net.minecraft.resources.ResourceKey.class, java.util.UUID.class);
             ground = id.getMethod("isGround");
             body = physics.getMethod("body", id);
+            bodyUuid = id.getMethod("id");
             runtime = physics.getMethod("runtime");
             wake = physics.getMethod("wakeUp", id);
             control = Class.forName(ROOT + "PhysicsControl");
@@ -225,7 +235,9 @@ public final class CouplingAlignment {
             if (!a.dimension().equals(b.dimension())) return null;
             Object aid = id(a), bid = id(b);
             if (aid.equals(bid)) return null;
-            Cluster ac = cluster(aid), bc = cluster(bid);
+            ServerLevel level = serverLevel(a.dimension());
+            Clevis clevis = level == null ? null : Clevis.in(level);
+            Cluster ac = cluster(aid, a.dimension(), clevis), bc = cluster(bid, a.dimension(), clevis);
             if (ac == null || bc == null) return null;
             // Existing physical links must not turn one-sided attraction into a tug on both endpoints.
             for (Object member : ac.bodies())
@@ -270,8 +282,13 @@ public final class CouplingAlignment {
             return bodyId.newInstance(endpoint.dimension(), endpoint.body() == null ? new java.util.UUID(0, 0) : endpoint.body());
         }
 
+        private ServerLevel serverLevel(ResourceKey<Level> dimension) {
+            MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+            return server == null ? null : server.getLevel(dimension);
+        }
+
         // Inspect each active cluster once per attempt, never traverse the ground into unrelated structures.
-        private Cluster cluster(Object root) throws ReflectiveOperationException {
+        private Cluster cluster(Object root, ResourceKey<Level> dimension, Clevis clevis) throws ReflectiveOperationException {
             Object access = graph.invoke(null);
             Set<Object> members = new HashSet<>(), edges = new HashSet<>();
             ArrayDeque<Object> queue = new ArrayDeque<>();
@@ -290,6 +307,21 @@ public final class CouplingAlignment {
                     Object a = edgeA.invoke(edge), b = edgeB.invoke(edge);
                     Object other = current.equals(a) ? b : a;
                     if (members.add(other)) queue.add(other);
+                    if (members.size() > 128 || edges.size() > 256) return null;
+                }
+                if (clevis == null) continue;
+                UUID uuid = (UUID) bodyUuid.invoke(current);
+                for (JointRef ref : clevis.connected(uuid)) {
+                    if (ref.phase() != Phase.ACTIVE || ref.independentCollision()) continue;
+                    if (!new ConnectionGraph.Edge(ref.key(), ref.request(), ref.phase()).joins()) continue;
+                    if (!edges.add(ref.key())) continue;
+                    UUID other = uuid.equals(ref.firstBody()) ? ref.secondBody() : ref.firstBody();
+                    if (other == null) {
+                        grounded = true;
+                    } else {
+                        Object otherBody = bodyId.newInstance(dimension, other);
+                        if (members.add(otherBody)) queue.add(otherBody);
+                    }
                     if (members.size() > 128 || edges.size() > 256) return null;
                 }
             }

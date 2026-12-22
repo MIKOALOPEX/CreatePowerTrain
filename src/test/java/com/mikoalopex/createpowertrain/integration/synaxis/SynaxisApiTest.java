@@ -3,7 +3,7 @@ package com.mikoalopex.createpowertrain.integration.synaxis;
 /** Loads the real dependency jar's API without starting Minecraft or a physics world. */
 public final class SynaxisApiTest {
     public static void main(String[] args) throws Exception {
-        if (!CouplingPhysics.available()) throw new AssertionError("Welding API unavailable");
+        CouplingPhysics.validateApi();
         String physics = "com.verr1.synaxis.foundation.physics.";
         Class<?> body = Class.forName(physics + "BodyId");
         Object a = body.getConstructor(net.minecraft.resources.ResourceKey.class, java.util.UUID.class)

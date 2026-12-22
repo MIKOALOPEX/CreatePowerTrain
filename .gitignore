@@ -8,58 +8,17 @@ out/
 .idea/
 *.iml
 
-# Minecraft run directory and generated logs
+# Minecraft runtime
 run/
 run-*/
-runClient-codex*.log
-runClient-codex*.err.log
+logs/
 *.log
 crash-reports/
 
-# Local backups, scratch files, and extracted dependency sources
-/tempbackup/
-/tempmods/
-/assets/
-/com/
-/dev/
-/net/
-topology.txt
+# Local configuration and generated files
+/local.gradle
 *.bak
-
-# Local test jars in libs; keep explicit compile dependencies.
-libs/createfirefightingadd-*.jar
-
-# OS files
-Thumbs.db
-.DS_Store
-
-# Local development records and generated diagnostics
-/logs/
-/.codex-local-notes/
-/.tmp*/
-/validation/
-/.split-entrypoint.txt
-/split_finish.py
-
-# Maintainer-only release notes
-/docs/release-preparation.md
-/HANDOFF.md
-
-# Local launchers and runtime records
-/Start*.bat
-/start*.bat
-/environment-backup*/
-/import-backup*/
-/tools/split_migration/
-
 __pycache__/
 *.pyc
-
-/docs/legacy-coexistence.md
-/docs/physical-hose.md
-
-# Developer-specific configuration and local work records
-/local.gradle
-/.agents/
-/.local-archive/
-/AGENTS.md
+Thumbs.db
+.DS_Store

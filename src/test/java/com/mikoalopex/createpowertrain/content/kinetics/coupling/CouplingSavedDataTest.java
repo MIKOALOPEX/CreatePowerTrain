@@ -35,6 +35,17 @@ public final class CouplingSavedDataTest {
         }
         pending.add(pending.getCompound(0).copy());
         tag.put("PendingRemovals", pending);
+        CouplingSavedData recovered = load(tag);
+        UUID first = pending.getCompound(0).getUUID("Pair");
+        recovered.resumePair(Level.NETHER, first);
+        check(recovered.removalPending(overworld, first), "An unrelated dimension cannot claim a pair");
+        recovered.resumePair(overworld, first);
+        check(!load(recovered.save(new CompoundTag(), null)).removalPending(overworld, first),
+            "An intact pair must survive a legacy unload removal");
+        recovered = load(tag);
+        recovered.invalidate(first);
+        recovered.resumePair(overworld, first);
+        check(recovered.removalPending(overworld, first), "Explicit disconnection takes precedence");
         CouplingSavedData data = load(tag);
         Set<UUID> attempted = new HashSet<>();
         data.retryRemovals((dimension, pair) -> {

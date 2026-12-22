@@ -1,24 +1,29 @@
 {
-	"type": "minecraft:crafting_shapeless",
-	"ingredients": [
-		{
-			"item": "create:mechanical_bearing"
-		},
-		{
-			"item": "create:precision_mechanism"
-		},
-		{
-			"item": "create:brass_casing"
-		},
-		{
-			"item": "create:electron_tube"
-		},
-		{
-			"item": "create:shaft"
-		}
-	],
-	"result": {
-		"id": "createpowertrain:contraption_controller",
-		"count": 1
-	}
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "DEF",
+    " H "
+  ],
+  "key": {
+    "B": {
+      "item": "create:precision_mechanism"
+    },
+    "D": {
+      "item": "minecraft:dried_kelp"
+    },
+    "E": {
+      "item": "create:mechanical_bearing"
+    },
+    "F": {
+      "item": "minecraft:dried_kelp"
+    },
+    "H": {
+      "item": "create:sequenced_gearshift"
+    }
+  },
+  "result": {
+    "id": "createpowertrain:contraption_controller",
+    "count": 1
+  }
 }
