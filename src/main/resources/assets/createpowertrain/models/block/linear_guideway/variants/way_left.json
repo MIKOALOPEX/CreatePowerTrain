@@ -1,0 +1,6 @@
+{
+  "parent": "createpowertrain:block/linear_guideway/way_left",
+  "textures": {
+    "particle": "createpowertrain:block/linear_guideway/bearing_base_iron"
+  }
+}

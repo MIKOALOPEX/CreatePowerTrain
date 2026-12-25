@@ -1,0 +1,14 @@
+{
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "createpowertrain:block/linear_guideway/bearing_base_iron"
+  },
+  "children": {
+    "track": {
+      "parent": "createpowertrain:block/linear_guideway/way_left"
+    },
+    "slider": {
+      "parent": "createpowertrain:block/linear_guideway/slider"
+    }
+  }
+}
